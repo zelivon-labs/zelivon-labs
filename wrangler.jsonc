@@ -1,0 +1,8 @@
+// Cloudflare Pages configuration for the Zelivon Labs website.
+// Deploy: npm run build && npx wrangler pages deploy
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "zelivon-labs",
+  "compatibility_date": "2025-09-01",
+  "pages_build_output_dir": "dist"
+}

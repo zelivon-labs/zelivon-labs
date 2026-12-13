@@ -1,0 +1,33 @@
+import { Route, Routes } from "react-router";
+import Header from "./components/Header.jsx";
+import Footer from "./components/Footer.jsx";
+import ScrollManager from "./components/ScrollManager.jsx";
+import Home from "./pages/Home.jsx";
+import ProjectDetail from "./pages/ProjectDetail.jsx";
+import Journal from "./pages/Journal.jsx";
+import JournalPost from "./pages/JournalPost.jsx";
+import Control from "./pages/Control.jsx";
+import NotFound from "./pages/NotFound.jsx";
+
+export default function App() {
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <ScrollManager />
+      <Header />
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects/:id" element={<ProjectDetail />} />
+          <Route path="/journal" element={<Journal />} />
+          <Route path="/journal/:slug" element={<JournalPost />} />
+          <Route path="/control" element={<Control />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
+  );
+}
