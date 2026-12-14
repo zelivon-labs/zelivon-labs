@@ -3,6 +3,8 @@ import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import ScrollManager from "./components/ScrollManager.jsx";
 import Home from "./pages/Home.jsx";
+import Company from "./pages/Company.jsx";
+import Founder from "./pages/Founder.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
 import Journal from "./pages/Journal.jsx";
 import JournalPost from "./pages/JournalPost.jsx";
@@ -20,6 +22,8 @@ export default function App() {
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/company" element={<Company />} />
+          <Route path="/founder" element={<Founder />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/journal" element={<Journal />} />
           <Route path="/journal/:slug" element={<JournalPost />} />

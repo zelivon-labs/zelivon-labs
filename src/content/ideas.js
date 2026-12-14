@@ -28,12 +28,20 @@ export const ideas = [
       "Extract the authenticated edge proxy pattern used by Swasth AI and TeamSpace into one reusable Cloudflare Worker template for future divisions.",
   },
   {
-    title: "Smaller On-Device Tiny-Brain Builds",
+    title: "Smaller On-Device Tiny Brain Builds",
     stage: "In Research",
-    area: "Tiny-Brain 2.0",
+    area: "Tiny Brain",
     icon: "Cpu",
     summary:
       "Study how far the engine's memory footprint can drop for low-end hardware while keeping the deterministic layers intact.",
+  },
+  {
+    title: "Zelivon Search (Shared Edge Search Division)",
+    stage: "Planned",
+    area: "Studio",
+    icon: "Network",
+    summary:
+      "Separate the 12-domain zero-API-key search router into a standalone search UI and shared JSON API powering Tiny Brain, TeamSpace and Swasth AI.",
   },
   {
     title: "More Languages for Swasth AI",

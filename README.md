@@ -1,6 +1,6 @@
 # Zelivon Labs Website
 
-Official website, engineering journal and owner control view for **Zelivon Labs** (`github.com/zelivon-labs`), the parent organization of Swasth AI, TeamSpace and Tiny-Brain 2.0.
+Official website, engineering journal and owner control view for **Zelivon Labs** (`github.com/zelivon-labs`), the parent organization of Swasth AI, TeamSpace and Tiny Brain.
 
 - React 18 + Vite 6, light mode only, no login, no forms, no client-side secrets
 - Cloudflare Pages static hosting with one Pages Function: `functions/api/health.js`

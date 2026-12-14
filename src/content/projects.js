@@ -460,85 +460,202 @@ export const projects = [
   },
   {
     id: "tiny-brain",
-    name: "Tiny-Brain 2.0",
-    subtitle: "Deterministic-First Hybrid Language Engine",
+    name: "Tiny Brain",
+    subtitle: "A Lightweight, Free AI Assistant Built for Everyday Clarity",
     division: "Core AI & Deterministic Inference Research Division",
     icon: "BrainCircuit",
-    status: { label: "Edge & Local Engine \u2014 Source Available", tone: "source" },
-    statusNote: "Source available on GitHub; narrative profile will be expanded in the next pass.",
-    tagline: "A deterministic-first hybrid language engine with a Transformer built from scratch.",
+    status: { label: "Live · Active", tone: "live" },
+    statusNote:
+      "Active project developed by Zelivon Labs, live at tiny-brain.working-ai.workers.dev with open source on GitHub.",
+    tagline:
+      "Compact, free AI assistant combining a 6.05M-parameter Transformer, 21,429 verified Q&As, exact math and zero-paywall public search.",
     summary:
-      "A hybrid engine that answers from verified knowledge, sandboxed tools and code templates first, and falls back to a 6.05M-parameter decoder-only Transformer trained from scratch in PyTorch.",
+      "A compact, fast and completely free assistant built at Zelivon Labs for India and global learners: clear educational explanations, exact mathematics, 10-language coding help, civic guidance and live public updates at zero cost.",
     problem:
-      "Small, inspectable AI should give correct answers for known questions every time, run in modest memory, and work without paid API keys.",
+      "Students, engineers and everyday citizens need accurate study, coding, math and Indian civic answers without monthly paywalls, arithmetic guessing, outdated facts or messy walls of text.",
     links: {
-      live: null,
+      live: "https://tiny-brain.working-ai.workers.dev",
       repo: "https://github.com/zelivon-labs/Tiny-Brain",
       apk: null,
     },
     repo: "zelivon-labs/Tiny-Brain",
     metrics: [
-      { value: "6,053,760", label: "Transformer parameters (~6.05M)" },
-      { value: "21,429", label: "Verified Q&A pairs" },
-      { value: "~352.7 MB", label: "Steady RAM footprint" },
-      { value: "84", label: "Algorithmic templates across 10 languages" },
+      { value: "6.05M", label: "Transformer parameters trained from scratch" },
+      { value: "21,429", label: "Verified Q&A entries across 121 collections" },
+      { value: "84 / 10", label: "Coding guides across 10 languages" },
+      { value: "~352.7 MB", label: "Steady backend RAM footprint" },
     ],
-    stack: ["PyTorch", "FastAPI (ASGI)", "TF-IDF inverted index", "Python AST sandbox", "Cloudflare Workers"],
+    whyItMatters: [
+      "Modern artificial intelligence assistants have changed how people learn, write code and search for answers. Yet for millions of students, engineers and everyday citizens, especially across India, mainstream tools still bring real barriers: monthly subscriptions, foreign defaults, outdated facts and long walls of text.",
+      "Tiny Brain was created at Zelivon Labs with a practical, honest goal: build a compact, fast and free assistant focused on real usefulness—clear educational explanations, exact mathematical calculation, everyday coding help, structured civic information and current global and Indian updates at zero cost to the user.",
+    ],
+    beforeProblems: [
+      {
+        title: "High Cost & Heavy Requirements",
+        detail:
+          "Most modern AI systems lock useful capability behind subscriptions or heavy cloud hardware. Students preparing for school boards, university degrees or competitive exams needed a tool that opens freely on an everyday phone or laptop.",
+      },
+      {
+        title: "Generic Answers Outside Indian Context",
+        detail:
+          "Global assistants frequently default to foreign currencies, emergency numbers, units and laws, forcing Indian students and citizens to search manually for civic portals, helplines or local topics.",
+      },
+      {
+        title: "Guessed Numbers & Outdated Facts",
+        detail:
+          "Pure language models often guess arithmetic steps and struggle when real-world facts change after training, producing outdated officeholders, broken links or confident calculation errors.",
+      },
+      {
+        title: "Messy Outputs & Hard-to-Scan Screens",
+        detail:
+          "Long unformatted paragraphs make studying tiring. Learners needed clean headings, exportable tables, respect for local spelling and neat chat organization by topic.",
+      },
+    ],
+    approach: {
+      intro:
+        "Instead of relying on one oversized system for everything, Tiny Brain routes every question to the right specialized layer so answers stay accurate, quick and readable.",
+      points: [
+        {
+          title: "Exact Computation & Verified Knowledge First",
+          detail:
+            "Arithmetic, equations, calculus and unit conversions run through a dedicated symbolic and expression solver, while core concepts retrieve directly from 21,429 verified Q&A entries before any generative fallback.",
+        },
+        {
+          title: "Open Public Updates Without Search Paywalls",
+          detail:
+            "Time-sensitive queries fetch live data from open public sources (news, officeholders, city weather and AQI, FX rates, package releases, arXiv/PubMed papers and World Bank indicators) with strict safety checks on user-shared links.",
+        },
+        {
+          title: "Calm Workspace Built for Reading & Export",
+          detail:
+            "Features Light and Dark reading modes, Indian-aware spelling protection, 5 introductory chats leading into local Topic Buckets, CSV/Excel tables, code downloads and Markdown, PDF or Word exports.",
+        },
+      ],
+    },
+    capabilities: [
+      {
+        title: "Compact Custom Neural Foundation",
+        detail:
+          "A lightweight language model trained from scratch inside Zelivon Labs with 6.05 million parameters on curated printable English text, fitting comfortably inside ~352.7 MB steady server RAM.",
+      },
+      {
+        title: "Curated Multi-Domain Knowledge Base (21,429 Entries)",
+        detail:
+          "121 topic collections covering Classes 10 to 12, engineering and computer science, medical and life sciences, commerce, economics and Indian governance and law, matched with typo-tolerant local retrieval in milliseconds.",
+      },
+      {
+        title: "Exact Mathematics & Symbolic Solver",
+        detail:
+          "Evaluates arithmetic, percentages, unit conversions, algebraic equations, derivatives, integrals and limits inside a sandboxed symbolic solver with strict safety bounds—never guessing numbers.",
+      },
+      {
+        title: "84 Coding Guides, 48 Explainers & Simple Mode",
+        detail:
+          "Structured programming guides across 10 languages (Python, JavaScript, TypeScript, Java, C++, C, Go, Rust, SQL and Bash), 48 theory explainers, causal 'why' walkthroughs and a one-tap Simple Mode for everyday analogies.",
+      },
+      {
+        title: "Real-Time Public Updates Without Search Paywalls",
+        detail:
+          "Checks live global and Indian news headlines, current officeholders, weather and AQI, currency rates, package releases, scientific papers and development stats—plus SSRF-checked summaries of user-shared URLs.",
+      },
+      {
+        title: "Topic Buckets, Smart Autocorrect & Multi-Format Export",
+        detail:
+          "Indian-aware autocorrect without distracting red underlines, 5 introductory chats into local Topic Buckets, CSV/Excel tables, syntax-highlighted code cards, optional flowcharts and Markdown, PDF and Word downloads.",
+      },
+    ],
+    materials: [
+      {
+        label: "Neural & Knowledge Engine",
+        detail:
+          "PyTorch decoder-only Transformer (6.05M parameters) paired with inverted-index TF-IDF and fuzzy matching over 21,429 verified Q&A entries.",
+      },
+      {
+        label: "Symbolic Math & Synthesizers",
+        detail:
+          "AST-sandboxed math and symbolic equation solver, 84 multi-language coding templates and 48 conceptual explainers.",
+      },
+      {
+        label: "Backend API Service",
+        detail:
+          "FastAPI ASGI server exposing /ping, /health, /generate and /stream endpoints in ~352.7 MB steady memory.",
+      },
+      {
+        label: "Zero-Paywall Edge Search",
+        detail:
+          "Cloudflare Worker routing 12 open public data domains and SSRF-checked URL reading with zero paid search API keys.",
+      },
+      {
+        label: "Distraction-Free Web Workspace",
+        detail:
+          "Light and Dark themes, local Topic Buckets, Indian-context autocorrect and built-in CSV, Excel, Markdown, PDF, Word and SVG exports.",
+      },
+    ],
+    impact: {
+      paragraphs: [
+        "Tiny Brain demonstrates that a small independent team at Zelivon Labs can deliver a thoughtful, trustworthy everyday tool without charging fees or hiding behind paywalls.",
+        "Students get instant explanations from school science through university engineering and medicine with downloadable notes; developers get 10-language reference code and live release tracking; citizens get reliable Indian civic guidance, weather, currency tables and live news links.",
+      ],
+      statusSummary:
+        "Active project developed by Zelivon Labs, live at tiny-brain.working-ai.workers.dev with open source on GitHub.",
+    },
+    stack: ["PyTorch", "FastAPI (ASGI)", "TF-IDF Inverted Index", "Python AST Sandbox", "Cloudflare Workers"],
     specs: [
       { label: "Model", value: "Decoder-only Transformer built from scratch in PyTorch" },
       { label: "Parameters", value: "6,053,760 (~6.05M)" },
-      { label: "Validation loss", value: "1.8195" },
-      { label: "Context / vocab", value: "128-character context, 100-token ASCII vocabulary" },
-      { label: "Knowledge base", value: "21,429 verified Q&A pairs, 121 modular files, 8 domains" },
-      { label: "Retrieval", value: "Inverted-index TF-IDF plus fuzzy matching" },
-      { label: "Tools", value: "AST-sandboxed math and unit solver" },
-      { label: "Code", value: "84 algorithmic templates across 10 languages, 48 theory explainers" },
-      { label: "Server", value: "FastAPI ASGI: /ping, /health, /generate, /stream" },
-      { label: "Web search", value: "Zero-API-key 12-domain Edge RAG Cloudflare Worker" },
-      { label: "Memory", value: "~352.7 MB steady RAM" },
-      { label: "Deployment", value: "No public live deployment; source available on GitHub" },
+      { label: "Validation loss", value: "1.8195 (128-char context, 100-token ASCII vocab)" },
+      { label: "Knowledge base", value: "21,429 verified Q&A pairs across 121 topic collections" },
+      { label: "Retrieval", value: "Inverted-index TF-IDF plus typo-tolerant fuzzy matching" },
+      { label: "Math & symbols", value: "AST-sandboxed arithmetic, units, equations, derivatives, integrals, limits" },
+      { label: "Code & theory", value: "84 guides across 10 languages, 48 explainers and Simple Mode" },
+      { label: "Live public feeds", value: "Zero-API-key 12-domain Edge Worker + SSRF-safe URL reader" },
+      { label: "Workspace & exports", value: "Light/Dark themes, local Topic Buckets, CSV/Excel/MD/PDF/Word" },
+      { label: "Server", value: "FastAPI ASGI (/ping, /health, /generate, /stream), ~352.7 MB RAM" },
+      { label: "Live deployment", value: "tiny-brain.working-ai.workers.dev" },
     ],
     pipeline: [
       {
         kind: "client",
-        title: "FastAPI Server",
+        title: "Workspace & Topic Buckets",
         detail:
-          "ASGI endpoints /ping, /health, /generate and /stream accept queries and stream responses.",
+          "Light/Dark reader with Indian-aware autocorrect, 5 introductory chats and local Topic Buckets.",
       },
       {
         kind: "safety",
-        title: "Deterministic Tools",
+        title: "Exact Math & Tools",
         detail:
-          "AST-sandboxed math and unit solver, 84 algorithmic templates across 10 languages and 48 theory explainers answer before any model runs.",
+          "AST-sandboxed symbolic math solver, 84 coding templates across 10 languages and 48 explainers run before generation.",
       },
       {
         kind: "data",
         title: "Verified Retrieval",
         detail:
-          "Inverted-index TF-IDF and fuzzy matching over 21,429 verified Q&A pairs in 121 modular files across 8 domains.",
+          "Inverted-index TF-IDF and fuzzy matching across 21,429 verified Q&A entries in 121 modular collections.",
       },
       {
         kind: "edge",
-        title: "Edge RAG Worker",
+        title: "Zero-Paywall Edge Search",
         detail:
-          "A zero-API-key Cloudflare Worker performs live web search across 12 domains for retrieval-augmented answers.",
+          "Cloudflare Worker fetches live news, weather, FX, package releases, research papers, stats and SSRF-checked URLs.",
       },
       {
         kind: "ai",
-        title: "Neural Fallback",
+        title: "Compact Transformer",
         detail:
-          "6,053,760-parameter decoder-only Transformer (val_loss 1.8195, 128-char context, 100-token ASCII vocab), built from scratch in PyTorch.",
+          "6,053,760-parameter decoder-only Transformer (val_loss 1.8195) built from scratch in PyTorch.",
       },
       {
         kind: "output",
-        title: "Low-Memory Runtime",
-        detail: "The full engine holds a steady RAM footprint of about 352.7 MB.",
+        title: "Structured Export",
+        detail:
+          "Formatted tables (CSV/Excel), syntax-highlighted code cards, optional flowcharts and Markdown/PDF/Word exports.",
       },
     ],
     security: [
-      "Math and unit expressions are evaluated in an AST sandbox.",
-      "Core operation needs zero external paid API keys.",
-      "The Edge RAG worker searches a fixed set of 12 domains.",
+      "Math and symbolic expressions execute strictly in an AST sandbox.",
+      "Core operation requires zero paid third-party API keys.",
+      "Shared user URLs pass strict SSRF validation before being summarized.",
+      "Topic Buckets remain stored locally on the user's own device.",
     ],
     disclaimer: null,
     dashboards: { cloudflare: true, supabase: false },

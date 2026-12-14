@@ -1,0 +1,124 @@
+import { Link } from "react-router";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { Mark } from "../components/Logo.jsx";
+import ExtLink from "../components/ExtLink.jsx";
+import { GithubIcon, LinkedinIcon } from "../lib/icons.jsx";
+import { isHttpsUrl } from "../lib/format.js";
+import { usePageMeta } from "../lib/usePageMeta.js";
+import { githubUrl, studio } from "../content/studio.js";
+import { founder } from "../content/founder.js";
+
+export default function Founder() {
+  usePageMeta("Founder & Contact | Zelivon Labs");
+  const { contact } = studio;
+  const { education } = founder;
+  const contactItems = [
+    { href: `mailto:${contact.email}`, label: "Official Email", value: contact.email, icon: <Mail size={17} /> },
+    { href: githubUrl(contact.githubOrg), label: "GitHub Organization", value: `github.com/${contact.githubOrg}`, icon: <GithubIcon size={17} /> },
+    { href: githubUrl(contact.githubFounder), label: "Founder on GitHub", value: `@${contact.githubFounder}`, icon: <GithubIcon size={17} /> },
+    { href: contact.linkedinUrl, label: "LinkedIn", value: "LinkedIn profile", icon: <LinkedinIcon size={17} /> },
+  ];
+
+  return (
+    <div>
+      <div className="grid-backdrop">
+        <div className="container page-head">
+          <Link to="/" className="crumb">
+            <ArrowLeft size={15} aria-hidden="true" />
+            Home
+          </Link>
+          <span className="eyebrow" style={{ display: "block", marginTop: 18 }}>
+            About Me & Official Contact
+          </span>
+          <h1>Built by one engineer, in the open.</h1>
+          <p className="lead">
+            The person behind Zelivon Labs, current academic background, engineering focus areas and direct contact channels.
+          </p>
+        </div>
+      </div>
+
+      <section className="section">
+        <div className="container">
+          <div className="founder-grid">
+            <article className="card founder-card ticks">
+              <div className="founder-id">
+                <Mark size={64} />
+                <div>
+                  <h2>{founder.name}</h2>
+                  <p>{founder.role}</p>
+                </div>
+              </div>
+              <dl className="founder-facts">
+                <div>
+                  <dt>Program</dt>
+                  <dd>{education.degree}</dd>
+                </div>
+                <div>
+                  <dt>Year</dt>
+                  <dd>{education.year}</dd>
+                </div>
+                <div>
+                  <dt>Institution</dt>
+                  <dd>{education.institution}</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd>{education.location}</dd>
+                </div>
+              </dl>
+              <div className="narrative">
+                {founder.narrative.map((para) => (
+                  <p key={para.slice(0, 32)}>{para}</p>
+                ))}
+              </div>
+              {founder.focus?.length > 0 && (
+                <div>
+                  <p className="mini-head">Focus areas</p>
+                  <div className="chips">
+                    {founder.focus.map((f) => (
+                      <span className="chip" key={f}>
+                        {f}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </article>
+
+            <aside className="card contact-card" id="contact" aria-labelledby="contact-title">
+              <span className="eyebrow">Contact</span>
+              <h2 id="contact-title" style={{ fontSize: 24, marginTop: 6 }}>
+                Get in touch
+              </h2>
+              <p style={{ color: "var(--muted)", fontSize: 15 }}>
+                For project feedback, questions or security disclosures across any Zelivon Labs product, email is the official route.
+              </p>
+              <ul className="contact-list">
+                {contactItems
+                  .filter((item) => isHttpsUrl(item.href) || item.href.startsWith("mailto:"))
+                  .map((item) => (
+                    <li key={item.label}>
+                      <ExtLink href={item.href}>
+                        <span className="ico">{item.icon}</span>
+                        <span>
+                          <span className="label">{item.label}</span>
+                          <span className="value">{item.value}</span>
+                        </span>
+                        <ArrowUpRight className="go" size={16} aria-hidden="true" />
+                      </ExtLink>
+                    </li>
+                  ))}
+              </ul>
+              <div style={{ marginTop: 12, paddingTop: 16, borderTop: "1px solid var(--line)" }}>
+                <Link to="/company" className="text-link">
+                  See what Zelivon Labs builds and focuses on
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

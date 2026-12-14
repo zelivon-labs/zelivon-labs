@@ -98,14 +98,14 @@ Source: [github.com/zelivon-labs/Team-Space](https://github.com/zelivon-labs/Tea
   },
   {
     slug: "tiny-brain-deterministic-first",
-    title: "Tiny-Brain 2.0: The Transformer Is the Fallback",
+    title: "Tiny Brain: The Transformer Is the Fallback",
     date: "2026-12-13",
     category: "Research",
     project: "tiny-brain",
     summary:
-      "Tiny-Brain 2.0 pairs a 6.05M-parameter Transformer built from scratch with verified retrieval and sandboxed tools, and asks the deterministic parts first.",
+      "Tiny Brain pairs a 6.05M-parameter Transformer built from scratch with verified retrieval and sandboxed tools, and asks the deterministic parts first.",
     body: `
-Tiny-Brain 2.0 is a deterministic-first hybrid language engine. It contains a small neural model, but most of the engine exists to avoid needing it.
+Tiny Brain is a deterministic-first hybrid language engine. It contains a small neural model, but most of the engine exists to avoid needing it.
 
 ## The neural model
 
@@ -136,7 +136,7 @@ The engine runs as a FastAPI ASGI server with four endpoints:
 /stream
 \`\`\`
 
-Its steady RAM footprint is about **352.7 MB**, and core operation needs no paid API keys. There is no public hosted deployment at the moment; the engine is source available and runs locally.
+Its steady RAM footprint is about **352.7 MB**, and core operation needs no paid API keys. The live web deployment is accessible at [tiny-brain.working-ai.workers.dev](https://tiny-brain.working-ai.workers.dev).
 
 Source: [github.com/zelivon-labs/Tiny-Brain](https://github.com/zelivon-labs/Tiny-Brain)
 `,

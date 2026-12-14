@@ -29,11 +29,9 @@ export const studio = {
   // The owner console (/control) is intentionally not listed here.
   nav: [
     { label: "Projects", href: "/#divisions", type: "projects" },
-    { label: "Standard", href: "/#standard" },
-    { label: "Lab Pipeline", href: "/#pipeline" },
+    { label: "Company", href: "/company" },
     { label: "Journal", href: "/journal" },
-    { label: "About", href: "/#founder" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Founder", href: "/founder" },
   ],
 
   // The Zelivon Standard: engineering pillars shown on the home page.

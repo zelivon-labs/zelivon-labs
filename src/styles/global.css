@@ -2867,3 +2867,52 @@ p {
     padding: 22px;
   }
 }
+
+
+/* ---------- Explore Directory Cards ---------- */
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.explore-card {
+  padding: 26px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  color: inherit;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.explore-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--line-strong);
+  text-decoration: none;
+}
+
+.explore-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.explore-card h3 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.explore-card p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.explore-card .text-link {
+  margin-top: 4px;
+  font-size: 14px;
+}

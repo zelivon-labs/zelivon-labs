@@ -41,10 +41,13 @@ export default function Footer() {
             <h4>Studio</h4>
             <ul>
               <li>
+                <Link to="/company">Company & Focus</Link>
+              </li>
+              <li>
                 <Link to="/journal">Engineering Journal</Link>
               </li>
               <li>
-                <Link to="/#founder">About</Link>
+                <Link to="/founder">Founder & Contact</Link>
               </li>
               <li>
                 <button type="button" onClick={() => dialogRef.current?.showModal()}>
