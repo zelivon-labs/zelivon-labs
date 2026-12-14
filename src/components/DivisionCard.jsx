@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
-import { Icon, GithubIcon } from "../lib/icons.jsx";
+import { GithubIcon } from "../lib/icons.jsx";
+import { ProjectLogo } from "./Logo.jsx";
 import StatusBadge from "./StatusBadge.jsx";
 import ExtLink from "./ExtLink.jsx";
 
@@ -9,9 +10,7 @@ export default function DivisionCard({ project }) {
   return (
     <article className="card division-card ticks">
       <div className="division-top">
-        <span className="icon-tile">
-          <Icon name={icon} size={22} strokeWidth={1.75} />
-        </span>
+        <ProjectLogo project={project} size={48} />
         <StatusBadge status={status} />
       </div>
       <div>
@@ -42,7 +41,7 @@ export default function DivisionCard({ project }) {
       )}
       <div className="division-actions">
         <Link to={`/projects/${id}`} className="btn btn-primary btn-sm">
-          Technical Deep-Dive
+          Explore Project
           <ArrowRight size={15} aria-hidden="true" />
         </Link>
         <ExtLink href={links?.live} className="btn btn-secondary btn-sm">

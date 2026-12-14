@@ -6,13 +6,10 @@ import {
   CircleCheck,
   CircleDashed,
   CircleX,
-  Cloud,
   Copy,
-  Database,
   ExternalLink,
   GitFork,
   Info,
-  LayoutDashboard,
   Play,
   RefreshCw,
   Rocket,
@@ -23,7 +20,8 @@ import {
   Activity,
 } from "lucide-react";
 import ExtLink from "../components/ExtLink.jsx";
-import { GithubIcon, Icon } from "../lib/icons.jsx";
+import { ProjectLogo } from "../components/Logo.jsx";
+import { GithubIcon } from "../lib/icons.jsx";
 import { useHealth } from "../lib/useHealth.js";
 import { loadTelemetry, RateLimitError, readRate, trackedRepos } from "../lib/github.js";
 import { formatDate, timeAgo } from "../lib/format.js";
@@ -124,8 +122,8 @@ function UptimeSection({ health }) {
             Edge Uptime & Latency
           </h2>
           <p>
-            Probed server-side from the Cloudflare edge by <code className="mono">/api/health</code>. Zero secrets, no browser CORS limits.
-            {data?.edge?.colo ? ` Edge location: ${data.edge.colo}.` : ""}
+            Probed server-side from the edge by <code className="mono">/api/health</code> with zero browser CORS limits.
+            {data?.edge?.colo ? ` Edge node: ${data.edge.colo}.` : ""}
             {data?.checkedAt ? ` Checked ${timeAgo(data.checkedAt)}.` : ""}
           </p>
         </div>
@@ -137,7 +135,7 @@ function UptimeSection({ health }) {
       {error && (
         <div className="alert error" style={{ marginBottom: 12 }}>
           <TriangleAlert size={16} aria-hidden="true" />
-          Health endpoint unavailable ({error}). On Cloudflare Pages this is served by functions/api/health.js.
+          Health endpoint unavailable ({error}). Served by functions/api/health.js on deployment.
         </div>
       )}
       <div className="card table-card">
@@ -372,12 +370,12 @@ function TelemetrySection({ gh, rate, onRefresh }) {
 }
 
 function Dock() {
-  const { dashboards } = studio.control;
+  const byRepo = new Map(projects.map((p) => [p.repo.toLowerCase(), p]));
   const rows = [
-    ...projects.map((p) => ({ key: p.id, name: p.name, sub: p.repo, icon: p.icon, repo: p.repo, live: p.links?.live, dash: p.dashboards || {} })),
+    ...projects.map((p) => ({ key: p.id, name: p.name, sub: p.repo, project: p, repo: p.repo, live: p.links?.live })),
     ...trackedRepos()
       .filter((r) => !r.projectId)
-      .map((r) => ({ key: r.fullName, name: r.label, sub: r.fullName, icon: "LayoutDashboard", repo: r.fullName, live: null, dash: { cloudflare: true } })),
+      .map((r) => ({ key: r.fullName, name: r.label, sub: r.fullName, project: byRepo.get(r.fullName.toLowerCase()) || null, repo: r.fullName, live: null })),
   ];
 
   return (
@@ -388,7 +386,7 @@ function Dock() {
             <Rocket size={20} color="var(--blue)" aria-hidden="true" />
             Owner Quick-Launch Dock
           </h2>
-          <p>Direct links to each project&apos;s repository, issues, CI, releases and hosting dashboards. Dashboards require your own sign-in.</p>
+          <p>Direct links to each product&apos;s live URL, repository, issues, workflows and releases.</p>
         </div>
       </header>
       <div className="dock">
@@ -397,9 +395,7 @@ function Dock() {
           return (
             <div className="card dock-row" key={r.key}>
               <div className="who">
-                <span className="icon-tile">
-                  <Icon name={r.icon} fallback={LayoutDashboard} size={17} strokeWidth={1.75} />
-                </span>
+                <ProjectLogo project={r.project} size={40} />
                 <div>
                   <strong>{r.name}</strong>
                   <span>{r.sub}</span>
@@ -421,16 +417,6 @@ function Dock() {
                 <ExtLink href={l.releases} className="btn btn-secondary btn-sm">
                   <Tag size={14} aria-hidden="true" /> Releases
                 </ExtLink>
-                {r.dash.cloudflare && (
-                  <ExtLink href={dashboards.cloudflare} className="btn btn-ghost btn-sm">
-                    <Cloud size={14} aria-hidden="true" /> Cloudflare
-                  </ExtLink>
-                )}
-                {r.dash.supabase && (
-                  <ExtLink href={dashboards.supabase} className="btn btn-ghost btn-sm">
-                    <Database size={14} aria-hidden="true" /> Supabase
-                  </ExtLink>
-                )}
               </div>
             </div>
           );
@@ -487,8 +473,7 @@ export default function Control() {
             <span className="eyebrow">Central Owner Control View</span>
             <h1>{studio.name} Operations</h1>
             <p>
-              Live health, repository activity and quick links for every division. This view only reads public data: no tokens, no API keys
-              and no sign-in.
+              Live health, repository activity and quick links for every division. This view only reads public data with zero sign-in.
             </p>
           </div>
           <div className="control-toolbar">

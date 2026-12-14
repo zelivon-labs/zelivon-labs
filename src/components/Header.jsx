@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import Brand from "./Logo.jsx";
+import Brand, { ProjectLogo } from "./Logo.jsx";
 import ExtLink from "./ExtLink.jsx";
 import StatusBadge from "./StatusBadge.jsx";
-import { GithubIcon, Icon } from "../lib/icons.jsx";
+import { GithubIcon } from "../lib/icons.jsx";
 import { githubUrl, studio } from "../content/studio.js";
 import { projects } from "../content/projects.js";
 
@@ -120,9 +120,7 @@ export default function Header() {
                                 setOpen(false);
                               }}
                             >
-                              <span className="icon-tile slider-icon">
-                                <Icon name={p.icon} size={18} strokeWidth={1.75} />
-                              </span>
+                              <ProjectLogo project={p} size={40} className="slider-icon" />
                               <span className="slider-project-copy">
                                 <span className="slider-project-top">
                                   <strong>{p.name}</strong>

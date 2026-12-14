@@ -5,10 +5,10 @@ export const studio = {
   name: "Zelivon Labs",
   tagline: "Independent AI & Edge Systems Engineering Studio",
   thesis:
-    "Deterministic safety and strict secret isolation come before generative AI.",
+    "Safety boundaries and privacy-first architecture come before generative AI.",
   description:
-    "Zelivon Labs is an independent product and research studio building practical, zero-trust software engineered for everyday hardware, low-bandwidth networks and near-zero infrastructure cost.",
-  siteUrl: "", // Set to the production URL once deployed (e.g. a pages.dev or custom domain). Leave empty until then.
+    "Zelivon Labs is an independent product and research studio building practical software engineered for everyday hardware, low-bandwidth networks and free public access.",
+  siteUrl: "", // Set to the production URL once deployed. Leave empty until then.
   copyrightYear: 2026,
 
   brand: {
@@ -25,8 +25,7 @@ export const studio = {
     linkedinUrl: "", // Optional. Paste a full https://www.linkedin.com/... URL to show it; empty hides it.
   },
 
-  // Primary navigation. Anchors point at sections on the home page.
-  // The owner console (/control) is intentionally not listed here.
+  // Primary navigation. The owner console (/control) is intentionally not listed here.
   nav: [
     { label: "Projects", href: "/#divisions", type: "projects" },
     { label: "Company", href: "/company" },
@@ -34,36 +33,36 @@ export const studio = {
     { label: "Founder", href: "/founder" },
   ],
 
-  // The Zelivon Standard: engineering pillars shown on the home page.
+  // The Zelivon Standard: engineering pillars shown on the Company page.
   // icon: any Lucide icon name registered in src/lib/icons.jsx
   pillars: [
     {
       icon: "KeyRound",
-      title: "Zero Client Secrets",
+      title: "Server-Side Isolation",
       body:
-        "API keys and service credentials stay in server or edge secret storage. Client bundles ship zero private keys, and every model call goes through an authenticated edge proxy.",
+        "Sensitive configuration and access credentials remain strictly on the server. Public client bundles never expose private credentials or internal service paths.",
     },
     {
       icon: "ShieldCheck",
-      title: "Deterministic Safety Before AI",
+      title: "Deterministic Safety First",
       body:
-        "Hardcoded red-flag rules, guardrails and sandboxed evaluators run before any generative model is invoked. The model is the last step, never the safety net.",
+        "Rule-based safety checks, content boundaries and sandboxed evaluators run before any generative system is invoked. Deterministic rules lead; generation assists.",
     },
     {
       icon: "RadioTower",
-      title: "Edge & Low-Bandwidth Resilience",
+      title: "Lightweight & Low-Bandwidth Design",
       body:
-        "Built for everyday phones, 2G/3G links and modest CPU and RAM budgets, using edge isolates, client-side downscaling and offline-capable fallbacks.",
+        "Built for everyday phones, slow mobile connections and modest memory budgets, using device-side image resizing, local storage and offline-capable guides.",
     },
   ],
 
   security: {
     summary:
-      "Zelivon Labs maintains a zero-trust, zero-client-secrets security standard across all repositories and deployed applications.",
+      "Zelivon Labs maintains a privacy-first, server-isolated security standard across all repositories and deployed applications.",
     guarantees: [
-      "Zero API keys, service role tokens or signing secrets are committed to Git or bundled into client JavaScript.",
-      "Database access enforces PostgreSQL Row Level Security and server-verified JWT authentication where applicable.",
-      "Edge proxies and fetchers use fixed allowlists, strict Content-Security-Policy, X-Frame-Options: DENY and X-Content-Type-Options: nosniff.",
+      "Private configuration and server credentials are never committed to Git or bundled into client code.",
+      "Database access enforces strict row-level permissions and server-verified authentication where applicable.",
+      "Edge endpoints enforce strict Content-Security-Policy, X-Frame-Options: DENY and X-Content-Type-Options: nosniff.",
       "This website is read-only. It has no sign-up, no login and no forms, and it stores nothing about visitors.",
     ],
     reporting:
@@ -71,14 +70,10 @@ export const studio = {
     responseTarget: "We aim to acknowledge reports within 48 hours.",
   },
 
-  // Owner console defaults (public data only, no tokens).
+  // Owner console defaults (public data only).
   control: {
     githubCacheMinutes: 15,
-    extraRepos: ["zelivon-labs"], // Non-product repos to include in telemetry, e.g. this website.
-    dashboards: {
-      cloudflare: "https://dash.cloudflare.com/",
-      supabase: "https://supabase.com/dashboard/projects",
-    },
+    extraRepos: ["zelivon-labs"],
   },
 };
 

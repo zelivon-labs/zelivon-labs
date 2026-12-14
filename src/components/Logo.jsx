@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { Icon } from "../lib/icons.jsx";
 import { studio } from "../content/studio.js";
 
 export function Mark({ size = 30, className }) {
@@ -16,6 +17,29 @@ export function FullLogo({ className }) {
       <source srcSet={studio.brand.logo} type="image/webp" />
       <img src={studio.brand.logoPng} width="720" height="661" alt={`${studio.name} logo`} className={className} />
     </picture>
+  );
+}
+
+export function ProjectLogo({ project, size = 44, className = "" }) {
+  const tileClass = `icon-tile project-logo-tile ${className}`.trim();
+  if (project?.logo) {
+    return (
+      <span className={tileClass} style={{ width: size, height: size }}>
+        <img
+          src={project.logo}
+          alt={`${project.name} logo`}
+          width={size}
+          height={size}
+          className="project-logo-img"
+          loading="lazy"
+        />
+      </span>
+    );
+  }
+  return (
+    <span className={`icon-tile ${className}`.trim()} style={{ width: size, height: size }}>
+      <Icon name={project?.icon} size={Math.round(size * 0.48)} strokeWidth={1.75} />
+    </span>
   );
 }
 

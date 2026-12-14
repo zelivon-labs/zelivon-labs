@@ -17,7 +17,8 @@ import ArchitectureFlow from "../components/ArchitectureFlow.jsx";
 import StatusBadge from "../components/StatusBadge.jsx";
 import ExtLink from "../components/ExtLink.jsx";
 import PostList from "../components/PostList.jsx";
-import { GithubIcon, Icon } from "../lib/icons.jsx";
+import { ProjectLogo } from "../components/Logo.jsx";
+import { GithubIcon } from "../lib/icons.jsx";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import { getProject, projects } from "../content/projects.js";
 import { sortedPosts } from "../content/journal.js";
@@ -49,9 +50,7 @@ export default function ProjectDetail() {
           <header className="project-hero">
             <span className="eyebrow">A Zelivon Labs Product</span>
             <div className="title-row">
-              <span className="icon-tile">
-                <Icon name={project.icon} size={28} strokeWidth={1.6} />
-              </span>
+              <ProjectLogo project={project} size={62} />
               <div>
                 <h1>{project.name}</h1>
                 <p className="division-name">{project.subtitle || project.division}</p>

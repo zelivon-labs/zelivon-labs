@@ -1,4 +1,4 @@
-// About Me. Edit freely: every field here renders in the Founder section of the home page.
+// About Me. Edit freely: every field here renders on the Founder page.
 // Keep it factual. Paragraphs in `narrative` render in order.
 
 export const founder = {
@@ -11,14 +11,14 @@ export const founder = {
     location: "Odisha, India",
   },
   narrative: [
-    "I am a second-year B.Tech CSE (AI & ML) student at NIST, Berhampur, and I build Zelivon Labs on my own: architecture, code, infrastructure and documentation.",
-    "My focus is independent, edge-first, zero-trust software built with AI. That means products that run on everyday phones and patchy networks, keep every secret off the client, and put deterministic safety checks in front of any generative model.",
-    "Swasth AI, TeamSpace and Tiny Brain are the first three divisions. Each one is open on GitHub so the engineering can be inspected directly.",
+    "I am a second-year B.Tech CSE (AI & ML) student at NIST, Berhampur, and I build Zelivon Labs independently: architecture, code, infrastructure and documentation.",
+    "My focus is practical, lightweight, privacy-first software built for everyday devices and patchy networks, keeping sensitive logic strictly on the server and putting deterministic safety checks ahead of generative systems.",
+    "Swasth AI, TeamSpace and Tiny Brain are the first three divisions. Each one is open on GitHub so the work can be inspected directly.",
   ],
   focus: [
-    "Edge-first web systems on Cloudflare",
-    "Zero-trust data access with PostgreSQL RLS",
+    "Lightweight, low-bandwidth web systems",
+    "Role-based data isolation & privacy",
     "Deterministic safety layers for AI products",
-    "Small, inspectable language models",
+    "Compact, inspectable language models",
   ],
 };

@@ -1,40 +1,23 @@
 // Product divisions. Add a new object to `projects` and it renders automatically in the
 // divisions grid, the header Projects slider, /projects/:id, the hero status pill, /api/health and /control.
 // Pure data only (no JSX, no asset imports): this file is also imported by functions/api/health.js.
-//
-// Field reference
-//   id            URL slug used by /projects/:id (lowercase, dashes)
-//   subtitle      Optional editorial subtitle shown on the project page
-//   status.tone   "live" | "source" | "beta" | "research"   (controls badge colour)
-//   statusNote    Honest current development/release status shown on the project page
-//   links.live    Production URL, or null if there is no public deployment. Null links are never rendered.
-//   links.apk     Optional Android download URL, or null.
-//   repo          "owner/name" on GitHub. Used for links and GitHub telemetry in /control.
-//   icon          Lucide icon name registered in src/lib/icons.jsx
-//   whyItMatters  Optional array of intro paragraphs explaining why the project exists
-//   beforeProblems Optional array of { title, detail } describing the situation before this product
-//   approach      Optional { intro, points: [{ title, detail }] } describing boundaries and build philosophy
-//   capabilities  Optional array of { title, detail, items?: string[] } showing what it delivers today
-//   materials     Optional array of { label, detail } summarizing materials and technologies used
-//   impact        Optional { paragraphs: string[], statusSummary: string }
-//   pipeline      Ordered stages for the architecture flow diagram. kind: client | safety | edge | data | ai | output
-//   dashboards    Which owner dashboards apply in /control: { cloudflare: bool, supabase: bool }
 
 export const projects = [
   {
     id: "swasth-ai",
     name: "Swasth AI",
     subtitle: "A Trilingual Public Health & Early Guidance Companion",
-    division: "Public Health & Clinical Triage Division",
+    division: "Public Health & Early Guidance Division",
+    logo: "/projects/swasth-ai-logo.png",
     icon: "HeartPulse",
     status: { label: "Live · Stable", tone: "live" },
     statusNote:
       "Completed, tested milestone by Zelivon Labs. Active development is officially paused while the live application remains published in its stable state.",
-    tagline: "Trilingual voice and multimodal medical triage built for everyday devices and low-bandwidth India.",
+    tagline: "Trilingual voice and multimodal public health guidance built for everyday devices and weak mobile networks.",
     summary:
       "A trilingual (English, Odia and Hindi) public health and early guidance progressive web app designed from the realities of rural and semi-urban communities, starting with a focus on Odisha.",
     problem:
-      "Health guidance in rural Odisha has to work in spoken local languages, on everyday phones and unreliable networks, and it must never let a generative model delay emergency instructions.",
+      "Health guidance in rural Odisha has to work in spoken local languages, on everyday phones and unreliable networks, and it must never let a generative system delay emergency instructions.",
     links: {
       live: "https://swasth-ai.pages.dev",
       repo: "https://github.com/zelivon-labs/SWASTH-AI-",
@@ -43,7 +26,7 @@ export const projects = [
     repo: "zelivon-labs/SWASTH-AI-",
     metrics: [
       { value: "0 ms", label: "Deterministic emergency circuit breaker" },
-      { value: "607", label: "Verified WHO & national health topics" },
+      { value: "607", label: "Verified public health reference topics" },
       { value: "249", label: "Odisha govt facilities across 30 districts" },
       { value: "141", label: "Passing automated quality tests" },
     ],
@@ -86,12 +69,12 @@ export const projects = [
         {
           title: "Speak Only From Verified Health References",
           detail:
-            "A curated library of 607 verified public health topics drawn from established sources such as the World Health Organization (WHO) and Indian national health advisories is searched first, grounding plain-language answers strictly in matching topics.",
+            "A curated library of 607 verified public health topics drawn from established national and international health advisories is searched first, grounding plain-language answers strictly in matching topics.",
         },
         {
           title: "Know When to Stop Talking",
           detail:
-            "Whenever symptoms suggest a medical emergency or emotional crisis, Swasth AI skips normal AI chat and immediately surfaces verified helpline instructions (108 ambulance, 112 emergency response and 14416 Tele-MANAS mental health support). Requests for tablet dosages, drug prescriptions or formal diagnoses are politely refused and redirected to a qualified doctor or ASHA/ANM worker.",
+            "Whenever symptoms suggest a medical emergency or emotional crisis, Swasth AI skips normal AI chat and immediately surfaces verified helpline instructions (108 ambulance, 112 emergency response and 14416 mental health helpline). Requests for tablet dosages, drug prescriptions or formal diagnoses are politely refused and redirected to a qualified doctor or health worker.",
         },
         {
           title: "Keep Everything Lightweight for Real Devices",
@@ -128,12 +111,12 @@ export const projects = [
       {
         title: "Odisha Government Hospital Directory & 1-Tap SOS",
         detail:
-          "Searchable directory and map covering 249 government healthcare facilities (DHH, CHC and PHC) across all 30 districts of Odisha, alongside 1-tap 108 calling and prefilled WhatsApp/SMS SOS messages with name, age and live GPS coordinates when permitted.",
+          "Searchable directory and map covering 249 government healthcare facilities across all 30 districts of Odisha, alongside 1-tap 108 calling and prefilled SMS or messaging SOS alerts with name, age and live GPS coordinates when permitted.",
       },
       {
         title: "Guest Mode & Printable Doctor Triage Slip",
         detail:
-          "First-time visitors can test Swasth AI right away in Guest Mode (up to 5 free daily questions) without signing up. Signed-in users can download a compact PDF Doctor Triage Slip with reference ID, date, primary concern and summary notes for PHC/CHC visits.",
+          "First-time visitors can test Swasth AI right away in Guest Mode (up to 5 free daily questions) without signing up. Signed-in users can download a compact PDF Doctor Triage Slip with reference ID, date, primary concern and summary notes for clinic visits.",
       },
     ],
     materials: [
@@ -143,19 +126,19 @@ export const projects = [
           "Standard HTML, CSS and JavaScript installed as an offline-capable Progressive Web App (PWA) with local caching.",
       },
       {
-        label: "Edge Hosting & Routing",
+        label: "Serverless Edge Routing",
         detail:
-          "Serverless cloud edge infrastructure keeping response times steady and protecting provider logic behind web APIs.",
+          "Serverless edge runtime keeping response times steady and isolating server-side logic behind web endpoints.",
       },
       {
-        label: "Database & Health Library",
+        label: "Structured Health Database",
         detail:
-          "Structured cloud database storing profiles, triage reference records, usage limits and vector embeddings for the 607 verified health topics.",
+          "Cloud relational and vector database storing profiles, triage reference records, usage limits and searchable embeddings for the 607 verified health topics.",
       },
       {
-        label: "Language, Vision & Speech",
+        label: "Multimodal & Indic Speech Stack",
         detail:
-          "Multimodal reasoning for text and image explanation paired with dedicated Indian-language speech recognition and voice synthesis for Odia, Hindi and English.",
+          "Multimodal reasoning for text and image explanation paired with Indian-language speech recognition and voice synthesis for Odia, Hindi and English.",
       },
       {
         label: "Mapping & Quality Checks",
@@ -174,81 +157,78 @@ export const projects = [
     },
     stack: [
       "HTML / CSS / JS PWA",
-      "Cloudflare Pages Functions",
-      "Supabase pgvector",
-      "Gemini 2.5 Flash Lite",
-      "Groq Llama 3.3 70B (failover)",
-      "Sarvam Bulbul V3",
-      "MeitY Bhashini",
+      "Serverless Edge Functions",
+      "Vector Health Search",
+      "Multimodal Vision & Triage",
+      "Indic Voice & TTS",
+      "Offline First-Aid Cache",
     ],
     specs: [
       { label: "Languages", value: "English, Odia and Hindi (voice and text)" },
       { label: "Guest access", value: "Up to 5 free daily questions without signing up" },
-      { label: "Edge runtime", value: "Cloudflare Pages Functions" },
-      { label: "Clinical retrieval", value: "Supabase pgvector, 607 WHO and national health topics" },
-      { label: "Primary / failover", value: "Gemini 2.5 Flash Lite with Groq Llama 3.3 70B failover" },
-      { label: "Speech", value: "Sarvam Bulbul V3 and MeitY Bhashini" },
-      { label: "Helplines & SOS", value: "0 ms rule trigger surfacing 108, 112, 14416 (Tele-MANAS) and GPS SOS" },
+      { label: "Hosting model", value: "Serverless edge runtime with browser-isolated logic" },
+      { label: "Health library", value: "607 verified public health topics indexed for semantic retrieval" },
+      { label: "Speech support", value: "Voice input, hands-free call mode and full-response audio playback" },
+      { label: "Helplines & SOS", value: "0 ms deterministic rule trigger surfacing 108, 112, 14416 and GPS SOS" },
       { label: "Hospital directory", value: "249 government healthcare facilities across 30 districts of Odisha" },
-      { label: "Image pipeline", value: "Client-side canvas downscaling, 12 MB to under 350 KB" },
+      { label: "Image pipeline", value: "Device-side canvas downscaling, 12 MB to under 350 KB" },
       { label: "Offline support", value: "10 built-in trilingual emergency first-aid guides" },
-      { label: "Records", value: "Client-side ABDM FHIR-ready PDF Doctor Triage Slip, under 50 KB" },
-      { label: "Design targets", value: "~INR 0.04 per consultation, under 3 s latency (design targets)" },
-      { label: "Test suite", value: "141 passing automated Node tests" },
+      { label: "Records", value: "Device-generated printable PDF Doctor Triage Slip, under 50 KB" },
+      { label: "Test suite", value: "141 passing automated software tests" },
     ],
     pipeline: [
       {
         kind: "client",
         title: "Trilingual Input",
         detail:
-          "Voice, text or image in English, Odia or Hindi. Images are downscaled on the device with canvas, from up to 12 MB to under 350 KB, before upload.",
+          "Voice, text or image in English, Odia or Hindi. Images are downscaled on the device from up to 12 MB to under 350 KB before upload.",
       },
       {
         kind: "safety",
         title: "Emergency Circuit Breaker",
         detail:
-          "Deterministic red-flag rules run before any model call, as a 0 ms circuit breaker. Emergency matches skip AI entirely and surface 108 / 112 / 14416 and GPS SOS.",
+          "Deterministic red-flag rules run before any AI step, as a 0 ms circuit breaker. Emergency matches skip AI entirely and surface 108, 112, 14416 and GPS SOS.",
       },
       {
         kind: "edge",
-        title: "Edge Functions",
+        title: "Isolated Edge Gateway",
         detail:
-          "Cloudflare Pages Functions hold all provider credentials server-side. The browser never sees an API key.",
+          "Serverless edge endpoints hold all provider configuration strictly on the server so the browser never receives private credentials.",
       },
       {
         kind: "data",
-        title: "Clinical Retrieval",
+        title: "Verified Topic Retrieval",
         detail:
-          "Supabase pgvector search over 607 verified WHO and national public health topics grounds answers strictly in reference material.",
+          "Semantic vector search across 607 verified public health topics grounds guidance strictly in reference material.",
       },
       {
         kind: "ai",
-        title: "Guarded Generation",
+        title: "Guarded Reasoning",
         detail:
-          "Gemini 2.5 Flash Lite with Groq Llama 3.3 70B failover, wrapped in anti-steroid dermatology and dosage-refusal guardrails.",
+          "Multimodal reasoning with automatic failover, wrapped in anti-steroid dermatology and dosage-refusal guardrails.",
       },
       {
         kind: "output",
         title: "Speech & Triage Slip",
         detail:
-          "Full-response audio readout via Sarvam Bulbul V3 and MeitY Bhashini, plus a client-side PDF Doctor Triage Slip under 50 KB.",
+          "Full-response audio readout in English, Odia or Hindi, plus a device-generated PDF Doctor Triage Slip under 50 KB.",
       },
     ],
     security: [
       "Emergency detection is deterministic and runs before any model call.",
       "Requests for drug dosages, prescriptions or formal diagnoses are politely refused.",
       "Anti-steroid dermatology guardrails warn against unprescribed steroid or antibiotic creams.",
-      "Provider API keys live only in Cloudflare edge secrets, never in the client bundle.",
+      "Server configuration and credentials remain strictly off the client bundle.",
     ],
     disclaimer:
       "Swasth AI provides informational triage guidance only. It is not a medical diagnosis, prescription or substitute for a qualified clinician. In an emergency, call 108 or 112 immediately.",
-    dashboards: { cloudflare: true, supabase: true },
   },
   {
     id: "teamspace",
     name: "TeamSpace",
     subtitle: "A Unified Workspace by Zelivon Labs",
-    division: "Zero-Trust Collaboration & Operations Division",
+    division: "Collaboration & Operations Division",
+    logo: "/projects/teamspace-logo.png",
     icon: "UsersRound",
     status: { label: "Live · Stable", tone: "live" },
     statusNote:
@@ -267,8 +247,8 @@ export const projects = [
     metrics: [
       { value: "6-state", label: "Server-enforced task lifecycle" },
       { value: "300 s", label: "Signed URL lifetime for private files" },
-      { value: "0", label: "Client-exposed secrets" },
-      { value: "v1.0.1", label: "Native Kotlin Android APK" },
+      { value: "0", label: "Client-exposed credentials" },
+      { value: "v1.0.1", label: "Native Android companion APK" },
     ],
     whyItMatters: [
       "Most teams do not struggle because people lack effort; they struggle because daily work gets scattered across too many disconnected places. Messages sit in one chat app, files get lost inside long threads, tasks live in separate spreadsheets, and important announcements go unread because nobody knows who actually saw them.",
@@ -303,7 +283,7 @@ export const projects = [
         {
           title: "Permissions Enforced Inside the Database",
           detail:
-            "Every team workspace is invite-only, and column-hardened PostgreSQL Row Level Security ensures the database itself verifies who can view or update records.",
+            "Every team workspace is invite-only, and column-hardened row-level security ensures the database itself verifies who can view or update records.",
         },
         {
           title: "Explicit Accountability Without Clutter",
@@ -356,29 +336,29 @@ export const projects = [
       {
         title: "Web & Native Android Companion Experience",
         detail:
-          "Runs across desktop browsers, mobile browsers and a native Kotlin Android APK with Firebase Cloud Messaging (FCM) and W3C Web Push alerts.",
+          "Runs across desktop browsers, mobile browsers and a native Android APK with real-time browser and mobile push notifications.",
       },
     ],
     materials: [
       {
         label: "Web Interface & Styling",
         detail:
-          "React 18.3 and Vite 6.4 with custom Light and Dark stylesheets adapted for desktop and phone screens.",
+          "Modern component-based web app with custom Light and Dark stylesheets adapted cleanly for desktop and phone screens.",
       },
       {
-        label: "Application Hosting",
+        label: "Edge Hosting & API Proxy",
         detail:
-          "Cloudflare Workers serving pages, edge APIs and authenticated AI proxy endpoints quickly over HTTPS.",
+          "Serverless edge hosting serving pages, authenticated work-assistant endpoints and push notification dispatch over HTTPS.",
       },
       {
         label: "Accounts, Realtime & Storage",
         detail:
-          "Supabase PostgreSQL 15 with Row Level Security for accounts, team permissions, real-time messaging and private file storage.",
+          "Relational cloud database with row-level security for accounts, team permissions, live messaging and private team storage.",
       },
       {
-        label: "Android App & Push Alerts",
+        label: "Android Companion & Alerts",
         detail:
-          "Native Kotlin Android companion app paired with Google FCM HTTP v1 and browser W3C Web Push (VAPID).",
+          "Native Android application paired with mobile push delivery and standard browser push notifications.",
       },
     ],
     impact: {
@@ -390,51 +370,49 @@ export const projects = [
         "Complete working release created and maintained by Zelivon Labs, currently kept in a stable, paused state.",
     },
     stack: [
-      "React 18.3",
-      "Vite 6.4",
-      "Cloudflare Workers",
-      "Supabase PostgreSQL 15",
-      "W3C Web Push (VAPID)",
-      "Google FCM HTTP v1",
-      "Kotlin (Android)",
+      "Single-Page Web App",
+      "Serverless Edge API",
+      "Row-Level Database Security",
+      "Private Signed Storage",
+      "Web & Mobile Push",
+      "Native Android App",
     ],
     specs: [
-      { label: "Frontend", value: "React 18.3 + Vite 6.4 (Light & Dark workspace themes)" },
-      { label: "Edge runtime", value: "Cloudflare Workers" },
-      { label: "Database", value: "Supabase PostgreSQL 15 with column-hardened RLS" },
-      { label: "File storage", value: "Private team-files bucket, 300 s signed URLs + in-app preview" },
-      { label: "Web notifications", value: "W3C Web Push (VAPID)" },
-      { label: "Android notifications", value: "Google FCM HTTP v1" },
-      { label: "Android app", value: "Native Kotlin APK, v1.0.1-android" },
+      { label: "Web client", value: "Responsive SPA with Light & Dark workspace themes" },
+      { label: "Hosting model", value: "Global serverless edge runtime" },
+      { label: "Database", value: "Relational database with column-hardened row-level security" },
+      { label: "File storage", value: "Private team bucket, 300 s signed URLs + in-app preview" },
+      { label: "Notifications", value: "Browser push + native Android background push delivery" },
+      { label: "Android app", value: "Native Android APK, v1.0.1-android" },
       { label: "Tasks", value: "6-state server-enforced lifecycle" },
       { label: "Announcements", value: "Normal, Important and Mandatory Acknowledgement sign-off" },
       { label: "Attendance", value: "Leader-exclusive audits with contribution notes" },
-      { label: "AI", value: "Authenticated /api/ai LPU proxy, zero client-exposed secrets" },
+      { label: "Assistant", value: "Authenticated server-proxied work assistant, zero client credentials" },
     ],
     pipeline: [
       {
         kind: "client",
         title: "Web & Android Clients",
         detail:
-          "React 18.3 + Vite 6.4 web app and a native Kotlin Android APK (v1.0.1-android).",
+          "Responsive browser web application paired with a native Android APK (v1.0.1-android).",
       },
       {
         kind: "edge",
-        title: "Cloudflare Workers",
+        title: "Edge API Gateway",
         detail:
-          "Edge API layer, including the authenticated /api/ai LPU proxy. Secrets stay in Worker environment bindings.",
+          "Authenticated server proxy handles assistant requests and push dispatch while keeping all credentials on the server.",
       },
       {
         kind: "safety",
         title: "Column-Hardened RLS",
         detail:
-          "Supabase PostgreSQL 15 Row Level Security restricts access per row and per column, so the database enforces permissions even if a client misbehaves.",
+          "Database row-level security restricts access per row and per column, enforcing permissions inside the database itself.",
       },
       {
         kind: "data",
         title: "Private Storage",
         detail:
-          "Files live in a private team-files bucket and are only reachable through signed URLs that expire after 300 s.",
+          "Files live in a private team bucket and are reachable only through signed URLs expiring after 300 s.",
       },
       {
         kind: "ai",
@@ -446,29 +424,29 @@ export const projects = [
         kind: "output",
         title: "Push Delivery",
         detail:
-          "W3C Web Push (VAPID) for browsers and Google FCM HTTP v1 for the Android app.",
+          "Preference-filtered notifications delivered across desktop browsers and native Android devices.",
       },
     ],
     security: [
-      "Column-hardened PostgreSQL RLS enforces access inside the database.",
-      "Private storage with 300 s signed URLs; no public file links.",
+      "Column-hardened row-level security enforces access inside the database.",
+      "Private storage uses 300 s signed URLs with zero public file links.",
       "Task state transitions are enforced on the server, not the client.",
-      "The /api/ai proxy requires authentication and exposes zero secrets to the client.",
+      "Authenticated assistant requests expose zero credentials to the client.",
     ],
     disclaimer: null,
-    dashboards: { cloudflare: true, supabase: true },
   },
   {
     id: "tiny-brain",
     name: "Tiny Brain",
     subtitle: "A Lightweight, Free AI Assistant Built for Everyday Clarity",
     division: "Core AI & Deterministic Inference Research Division",
+    logo: "/projects/tiny-brain-logo.png",
     icon: "BrainCircuit",
     status: { label: "Live · Active", tone: "live" },
     statusNote:
       "Active project developed by Zelivon Labs, live at tiny-brain.working-ai.workers.dev with open source on GitHub.",
     tagline:
-      "Compact, free AI assistant combining a 6.05M-parameter Transformer, 21,429 verified Q&As, exact math and zero-paywall public search.",
+      "Compact, free AI assistant combining a 6.05M-parameter neural model, 21,429 verified Q&As, exact math and live public search.",
     summary:
       "A compact, fast and completely free assistant built at Zelivon Labs for India and global learners: clear educational explanations, exact mathematics, 10-language coding help, civic guidance and live public updates at zero cost.",
     problem:
@@ -480,7 +458,7 @@ export const projects = [
     },
     repo: "zelivon-labs/Tiny-Brain",
     metrics: [
-      { value: "6.05M", label: "Transformer parameters trained from scratch" },
+      { value: "6.05M", label: "Custom neural parameters trained from scratch" },
       { value: "21,429", label: "Verified Q&A entries across 121 collections" },
       { value: "84 / 10", label: "Coding guides across 10 languages" },
       { value: "~352.7 MB", label: "Steady backend RAM footprint" },
@@ -523,7 +501,7 @@ export const projects = [
         {
           title: "Open Public Updates Without Search Paywalls",
           detail:
-            "Time-sensitive queries fetch live data from open public sources (news, officeholders, city weather and AQI, FX rates, package releases, arXiv/PubMed papers and World Bank indicators) with strict safety checks on user-shared links.",
+            "Time-sensitive queries fetch live data from trusted open public feeds (news, officeholders, weather, currency rates, package releases, scientific papers and global statistics) with strict safety checks on user-shared links.",
         },
         {
           title: "Calm Workspace Built for Reading & Export",
@@ -554,9 +532,9 @@ export const projects = [
           "Structured programming guides across 10 languages (Python, JavaScript, TypeScript, Java, C++, C, Go, Rust, SQL and Bash), 48 theory explainers, causal 'why' walkthroughs and a one-tap Simple Mode for everyday analogies.",
       },
       {
-        title: "Real-Time Public Updates Without Search Paywalls",
+        title: "Real-Time Public Updates Without Paywalls",
         detail:
-          "Checks live global and Indian news headlines, current officeholders, weather and AQI, currency rates, package releases, scientific papers and development stats—plus SSRF-checked summaries of user-shared URLs.",
+          "Checks live global and Indian news headlines, current officeholders, weather and air quality, currency rates, package releases, scientific papers and development indicators—plus safety-checked summaries of user-shared URLs.",
       },
       {
         title: "Topic Buckets, Smart Autocorrect & Multi-Format Export",
@@ -568,22 +546,22 @@ export const projects = [
       {
         label: "Neural & Knowledge Engine",
         detail:
-          "PyTorch decoder-only Transformer (6.05M parameters) paired with inverted-index TF-IDF and fuzzy matching over 21,429 verified Q&A entries.",
+          "Custom 6.05M-parameter language model trained from scratch paired with inverted-index and fuzzy matching over 21,429 verified Q&A entries.",
       },
       {
         label: "Symbolic Math & Synthesizers",
         detail:
-          "AST-sandboxed math and symbolic equation solver, 84 multi-language coding templates and 48 conceptual explainers.",
+          "Sandboxed math and symbolic equation solver, 84 multi-language coding templates and 48 conceptual explainers.",
       },
       {
-        label: "Backend API Service",
+        label: "Backend Inference Service",
         detail:
-          "FastAPI ASGI server exposing /ping, /health, /generate and /stream endpoints in ~352.7 MB steady memory.",
+          "Lightweight ASGI backend exposing /ping, /health, /generate and /stream endpoints in ~352.7 MB steady memory.",
       },
       {
-        label: "Zero-Paywall Edge Search",
+        label: "Open Edge Search Layer",
         detail:
-          "Cloudflare Worker routing 12 open public data domains and SSRF-checked URL reading with zero paid search API keys.",
+          "Serverless edge search router querying 12 open public domains and safety-checked URL summaries without paid search subscriptions.",
       },
       {
         label: "Distraction-Free Web Workspace",
@@ -599,18 +577,24 @@ export const projects = [
       statusSummary:
         "Active project developed by Zelivon Labs, live at tiny-brain.working-ai.workers.dev with open source on GitHub.",
     },
-    stack: ["PyTorch", "FastAPI (ASGI)", "TF-IDF Inverted Index", "Python AST Sandbox", "Cloudflare Workers"],
+    stack: [
+      "Custom 6.05M Neural Model",
+      "21,429-Entry Knowledge Base",
+      "Sandboxed Symbolic Math",
+      "10-Language Code Engine",
+      "Open Edge Search Router",
+    ],
     specs: [
-      { label: "Model", value: "Decoder-only Transformer built from scratch in PyTorch" },
+      { label: "Model", value: "Custom neural model trained from scratch inside Zelivon Labs" },
       { label: "Parameters", value: "6,053,760 (~6.05M)" },
       { label: "Validation loss", value: "1.8195 (128-char context, 100-token ASCII vocab)" },
       { label: "Knowledge base", value: "21,429 verified Q&A pairs across 121 topic collections" },
-      { label: "Retrieval", value: "Inverted-index TF-IDF plus typo-tolerant fuzzy matching" },
-      { label: "Math & symbols", value: "AST-sandboxed arithmetic, units, equations, derivatives, integrals, limits" },
+      { label: "Retrieval", value: "Inverted-index retrieval plus typo-tolerant fuzzy matching" },
+      { label: "Math & symbols", value: "Sandboxed arithmetic, units, equations, derivatives, integrals, limits" },
       { label: "Code & theory", value: "84 guides across 10 languages, 48 explainers and Simple Mode" },
-      { label: "Live public feeds", value: "Zero-API-key 12-domain Edge Worker + SSRF-safe URL reader" },
+      { label: "Live public feeds", value: "12-domain open public search router + safety-checked URL reader" },
       { label: "Workspace & exports", value: "Light/Dark themes, local Topic Buckets, CSV/Excel/MD/PDF/Word" },
-      { label: "Server", value: "FastAPI ASGI (/ping, /health, /generate, /stream), ~352.7 MB RAM" },
+      { label: "Server footprint", value: "~352.7 MB steady RAM across /ping, /health, /generate and /stream" },
       { label: "Live deployment", value: "tiny-brain.working-ai.workers.dev" },
     ],
     pipeline: [
@@ -624,25 +608,25 @@ export const projects = [
         kind: "safety",
         title: "Exact Math & Tools",
         detail:
-          "AST-sandboxed symbolic math solver, 84 coding templates across 10 languages and 48 explainers run before generation.",
+          "Sandboxed symbolic math solver, 84 coding templates across 10 languages and 48 explainers run before generation.",
       },
       {
         kind: "data",
         title: "Verified Retrieval",
         detail:
-          "Inverted-index TF-IDF and fuzzy matching across 21,429 verified Q&A entries in 121 modular collections.",
+          "Inverted-index and fuzzy matching across 21,429 verified Q&A entries in 121 modular collections.",
       },
       {
         kind: "edge",
-        title: "Zero-Paywall Edge Search",
+        title: "Open Edge Search",
         detail:
-          "Cloudflare Worker fetches live news, weather, FX, package releases, research papers, stats and SSRF-checked URLs.",
+          "Edge search layer fetches live news, weather, currency rates, package releases, research papers, stats and checked URLs.",
       },
       {
         kind: "ai",
-        title: "Compact Transformer",
+        title: "Compact Neural Model",
         detail:
-          "6,053,760-parameter decoder-only Transformer (val_loss 1.8195) built from scratch in PyTorch.",
+          "6,053,760-parameter custom language model (val_loss 1.8195) trained from scratch.",
       },
       {
         kind: "output",
@@ -652,13 +636,12 @@ export const projects = [
       },
     ],
     security: [
-      "Math and symbolic expressions execute strictly in an AST sandbox.",
-      "Core operation requires zero paid third-party API keys.",
-      "Shared user URLs pass strict SSRF validation before being summarized.",
+      "Math and symbolic expressions execute strictly in a sandboxed evaluator.",
+      "Core operation runs cleanly without external paid search subscriptions.",
+      "Shared user URLs pass strict address validation before being summarized.",
       "Topic Buckets remain stored locally on the user's own device.",
     ],
     disclaimer: null,
-    dashboards: { cloudflare: true, supabase: false },
   },
 ];
 

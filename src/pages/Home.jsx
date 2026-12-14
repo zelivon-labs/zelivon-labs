@@ -46,7 +46,7 @@ function Hero() {
             </div>
             <div>
               <strong>0</strong>
-              <span>Client-side secrets</span>
+              <span>Client-side credentials</span>
             </div>
           </div>
         </div>
@@ -82,8 +82,8 @@ function ExploreStudio() {
       to: "/company",
       icon: Compass,
       eyebrow: "02 / What We Focus On",
-      title: "Company, Standard & Lab Pipeline",
-      body: "Understand how Zelivon Labs structures its divisions, our three engineering rules and upcoming ideas like Zelivon Search.",
+      title: "Company & Engineering Focus",
+      body: "Understand how Zelivon Labs structures its divisions and the three engineering rules every product follows.",
       cta: "Explore Company & Focus",
     },
     {

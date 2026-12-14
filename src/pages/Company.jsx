@@ -1,18 +1,13 @@
-import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight, Info, Layers } from "lucide-react";
+import { ArrowRight, Layers } from "lucide-react";
+import { ProjectLogo } from "../components/Logo.jsx";
 import { Icon } from "../lib/icons.jsx";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import { studio } from "../content/studio.js";
 import { projects } from "../content/projects.js";
-import { ideas, stages } from "../content/ideas.js";
-
-const stageClass = (stage) => `badge badge-${stage.toLowerCase().replace(/\s+/g, "-")}`;
 
 export default function Company() {
   usePageMeta("Company & Focus | Zelivon Labs");
-  const [filter, setFilter] = useState("All");
-  const visible = useMemo(() => (filter === "All" ? ideas : ideas.filter((i) => i.stage === filter)), [filter]);
 
   return (
     <div>
@@ -39,15 +34,13 @@ export default function Company() {
             {projects.map((p) => (
               <Link key={p.id} to={`/projects/${p.id}`} className="card explore-card ticks">
                 <div className="explore-top">
-                  <span className="icon-tile">
-                    <Icon name={p.icon} size={20} strokeWidth={1.75} />
-                  </span>
+                  <ProjectLogo project={p} size={46} />
                   <span className="eyebrow">{p.division}</span>
                 </div>
                 <h3>{p.name}</h3>
                 <p>{p.tagline}</p>
                 <span className="text-link">
-                  Open division page
+                  Open project page
                   <ArrowRight size={14} aria-hidden="true" />
                 </span>
               </Link>
@@ -80,46 +73,7 @@ export default function Company() {
         </div>
       </section>
 
-      {ideas.length > 0 && (
-        <section className="section" id="pipeline" aria-labelledby="pipeline-title">
-          <div className="container">
-            <div className="section-row">
-              <div className="section-head">
-                <span className="eyebrow section-index">04 / Lab Pipeline</span>
-                <h2 id="pipeline-title">What the lab is exploring next.</h2>
-                <p className="lead">Future ideas and research directions. None of these are shipped products yet.</p>
-              </div>
-              <div className="filter-tabs" role="group" aria-label="Filter by stage">
-                {["All", ...stages].map((s) => (
-                  <button key={s} type="button" aria-pressed={filter === s} onClick={() => setFilter(s)}>
-                    {s}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="ideas-grid">
-              {visible.map((idea) => (
-                <article className="card idea" key={idea.title}>
-                  <div className="idea-head">
-                    <Icon name={idea.icon} size={20} strokeWidth={1.6} />
-                    <span className={stageClass(idea.stage)}>{idea.stage}</span>
-                  </div>
-                  <h3>{idea.title}</h3>
-                  <p>{idea.summary}</p>
-                  <span className="area">{idea.area}</span>
-                </article>
-              ))}
-              {visible.length === 0 && <p className="empty">No items in this stage yet.</p>}
-            </div>
-            <p className="note">
-              <Info size={15} aria-hidden="true" />
-              Stages: Exploring means early investigation, In Research means active study, Planned means scheduled for upcoming builds.
-            </p>
-          </div>
-        </section>
-      )}
-
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="container">
           <div className="card story-card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 18, flexWrap: "wrap" }}>
             <div>
