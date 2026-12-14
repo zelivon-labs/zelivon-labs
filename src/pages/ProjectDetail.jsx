@@ -1,5 +1,18 @@
 import { Link, useParams } from "react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CircleCheck, Download, Layers, ShieldCheck, TriangleAlert } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  CircleCheck,
+  Compass,
+  Download,
+  Info,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+  TriangleAlert,
+} from "lucide-react";
 import ArchitectureFlow from "../components/ArchitectureFlow.jsx";
 import StatusBadge from "../components/StatusBadge.jsx";
 import ExtLink from "../components/ExtLink.jsx";
@@ -13,7 +26,7 @@ import NotFound from "./NotFound.jsx";
 export default function ProjectDetail() {
   const { id } = useParams();
   const project = getProject(id);
-  usePageMeta(project ? `${project.name} Technical Deep-Dive` : "Not Found");
+  usePageMeta(project ? `${project.name} | Zelivon Labs` : "Not Found");
   if (!project) return <NotFound />;
 
   const index = projects.indexOf(project);
@@ -41,14 +54,14 @@ export default function ProjectDetail() {
               </span>
               <div>
                 <h1>{project.name}</h1>
-                <p className="division-name">{project.division}</p>
+                <p className="division-name">{project.subtitle || project.division}</p>
               </div>
               <StatusBadge status={project.status} />
             </div>
             <p className="lead">{project.summary}</p>
             <div className="project-actions">
               <ExtLink href={links?.live} className="btn btn-primary">
-                Launch App
+                Launch Live App
                 <ArrowUpRight size={16} aria-hidden="true" />
               </ExtLink>
               <ExtLink href={links?.repo} className="btn btn-secondary">
@@ -60,6 +73,12 @@ export default function ProjectDetail() {
                 Download APK
               </ExtLink>
             </div>
+            {project.statusNote && (
+              <p className="status-callout">
+                <Info size={15} aria-hidden="true" />
+                <span>{project.statusNote}</span>
+              </p>
+            )}
           </header>
         </div>
       </div>
@@ -76,24 +95,116 @@ export default function ProjectDetail() {
           </div>
         )}
 
-        {project.problem && (
-          <section className="detail-block card problem">
-            <span className="eyebrow">Problem Solved</span>
-            <p>{project.problem}</p>
+        {project.whyItMatters?.length > 0 ? (
+          <section className="detail-block card story-card ticks" aria-labelledby="why-title">
+            <span className="eyebrow">01 / Introduction & Why It Matters</span>
+            <h2 id="why-title">Why we built {project.name}</h2>
+            <div className="story-paras">
+              {project.whyItMatters.map((para) => (
+                <p key={para.slice(0, 32)}>{para}</p>
+              ))}
+            </div>
+          </section>
+        ) : (
+          project.problem && (
+            <section className="detail-block card problem">
+              <span className="eyebrow">Problem Solved</span>
+              <p>{project.problem}</p>
+            </section>
+          )
+        )}
+
+        {(project.beforeProblems?.length > 0 || project.approach?.points?.length > 0) && (
+          <section className="detail-block" aria-labelledby="context-title">
+            <span className="eyebrow">02 / Context & Engineering Boundaries</span>
+            <h2 id="context-title">The gap before {project.name}, and how we approached it</h2>
+            <div className="compare-grid">
+              {project.beforeProblems?.length > 0 && (
+                <div className="card card-pad compare-col">
+                  <span className="eyebrow">The Situation Before</span>
+                  <h3>Everyday barriers we set out to solve</h3>
+                  <ul className="story-list">
+                    {project.beforeProblems.map((item) => (
+                      <li key={item.title}>
+                        <strong>{item.title}</strong>
+                        <p>{item.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {project.approach?.points?.length > 0 && (
+                <div className="card card-pad compare-col approach-col">
+                  <span className="eyebrow">Our Approach</span>
+                  <h3>Design boundaries at Zelivon Labs</h3>
+                  {project.approach.intro && <p className="compare-intro">{project.approach.intro}</p>}
+                  <ul className="story-list">
+                    {project.approach.points.map((pt) => (
+                      <li key={pt.title}>
+                        <strong>
+                          <Compass size={15} color="var(--teal)" aria-hidden="true" />
+                          {pt.title}
+                        </strong>
+                        <p>{pt.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {project.capabilities?.length > 0 && (
+          <section className="detail-block" aria-labelledby="deliver-title">
+            <span className="eyebrow">03 / Capabilities</span>
+            <h2 id="deliver-title">What {project.name} delivers today</h2>
+            <div className="capabilities-grid">
+              {project.capabilities.map((cap, idx) => (
+                <article className="card capability-card ticks" key={cap.title}>
+                  <div className="capability-head">
+                    <span className="capability-num">{String(idx + 1).padStart(2, "0")}</span>
+                    <CheckCircle2 size={16} color="var(--teal)" aria-hidden="true" />
+                  </div>
+                  <h3>{cap.title}</h3>
+                  <p>{cap.detail}</p>
+                  {cap.items?.length > 0 && (
+                    <ul className="capability-sublist">
+                      {cap.items.map((sub) => (
+                        <li key={sub}>{sub}</li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              ))}
+            </div>
           </section>
         )}
 
         {project.pipeline?.length > 0 && (
           <section className="detail-block" aria-labelledby="arch-title">
-            <span className="eyebrow">Architecture Flow</span>
+            <span className="eyebrow">04 / Architecture Flow</span>
             <h2 id="arch-title">How a request moves through {project.name}</h2>
             <ArchitectureFlow stages={project.pipeline} name={project.name} />
           </section>
         )}
 
         <section className="detail-block" aria-labelledby="specs-title">
-          <span className="eyebrow">Verified Specifications</span>
-          <h2 id="specs-title">Technical specs</h2>
+          <span className="eyebrow">05 / Materials & Verified Specifications</span>
+          <h2 id="specs-title">How it is built</h2>
+
+          {project.materials?.length > 0 && (
+            <div className="materials-grid" style={{ marginBottom: 22 }}>
+              {project.materials.map((m) => (
+                <div className="card material-card" key={m.label}>
+                  <span className="eyebrow">{m.label}</span>
+                  <p>{m.detail}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
           <div className="two-col">
             <div className="card" style={{ overflow: "hidden" }}>
               <table className="spec-table">
@@ -152,6 +263,37 @@ export default function ProjectDetail() {
             </div>
           </div>
         </section>
+
+        {project.impact && (
+          <section className="detail-block card impact-card" aria-labelledby="impact-title">
+            <div className="impact-head">
+              <span className="eyebrow">06 / Impact & Honest Perspective</span>
+              <StatusBadge status={project.status} />
+            </div>
+            <h2 id="impact-title">Where {project.name} stands today</h2>
+            <div className="story-paras">
+              {project.impact.paragraphs?.map((para) => (
+                <p key={para.slice(0, 32)}>{para}</p>
+              ))}
+            </div>
+            <div className="impact-foot">
+              <p className="impact-status">
+                <Sparkles size={15} color="var(--blue)" aria-hidden="true" />
+                <span>{project.impact.statusSummary}</span>
+              </p>
+              <div className="project-actions">
+                <ExtLink href={links?.live} className="btn btn-primary btn-sm">
+                  Open Live Project
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </ExtLink>
+                <ExtLink href={links?.repo} className="btn btn-secondary btn-sm">
+                  <GithubIcon size={15} />
+                  Source on GitHub
+                </ExtLink>
+              </div>
+            </div>
+          </section>
+        )}
 
         {related.length > 0 && (
           <section className="detail-block" aria-labelledby="related-title">

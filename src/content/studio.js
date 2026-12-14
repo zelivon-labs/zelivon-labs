@@ -28,7 +28,7 @@ export const studio = {
   // Primary navigation. Anchors point at sections on the home page.
   // The owner console (/control) is intentionally not listed here.
   nav: [
-    { label: "Divisions", href: "/#divisions" },
+    { label: "Projects", href: "/#divisions", type: "projects" },
     { label: "Standard", href: "/#standard" },
     { label: "Lab Pipeline", href: "/#pipeline" },
     { label: "Journal", href: "/journal" },
