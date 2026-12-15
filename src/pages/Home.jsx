@@ -14,23 +14,23 @@ function Hero() {
         <div>
           <StatusPill />
           <h1 id="hero-title">
-            Deterministic safety first. <span className="accent">Generative AI second.</span>
+            Simple, dependable software <span className="accent">built for everyday use.</span>
           </h1>
           <p className="lead">{studio.description}</p>
           <div className="hero-actions">
             <Link to="/#divisions" className="btn btn-primary">
-              Explore Products
+              View Projects
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link to="/company" className="btn btn-secondary">
               <Building2 size={16} aria-hidden="true" />
-              Company & Focus
+              About Zelivon Labs
             </Link>
           </div>
         </div>
         <div className="card hero-plate">
           <div className="hero-plate-head">
-            <span className="eyebrow">Parent Organization</span>
+            <span className="eyebrow">Zelivon Labs</span>
             <span className="eyebrow">github.com/{studio.contact.githubOrg}</span>
           </div>
           <FullLogo />
@@ -45,10 +45,10 @@ function Divisions() {
     <section className="section" id="divisions" aria-labelledby="divisions-title">
       <div className="container">
         <div className="section-head">
-          <span className="eyebrow section-index">01 / Product Divisions</span>
-          <h2 id="divisions-title">Every product originates from Zelivon Labs.</h2>
+          <span className="eyebrow section-index">Projects</span>
+          <h2 id="divisions-title">Three tools built under Zelivon Labs.</h2>
           <p className="lead">
-            Each division has its own dedicated page, repository, architecture and live deployment. Select any product below or use the Projects menu above.
+            Each project has its own page explaining what problem it solves, how it works, and a link to open the live app or source code.
           </p>
         </div>
         <div className="divisions-grid">
@@ -66,26 +66,26 @@ function ExploreStudio() {
     {
       to: "/company",
       icon: Compass,
-      eyebrow: "02 / What We Focus On",
-      title: "Company & Engineering Focus",
-      body: "Understand how Zelivon Labs structures its divisions and the three engineering rules every product follows.",
-      cta: "Explore Company & Focus",
+      eyebrow: "Company",
+      title: "What Zelivon Labs Focuses On",
+      body: "See why we started Zelivon Labs, how the three projects fit together, and the rules we follow when building.",
+      cta: "Read about the company",
     },
     {
       to: "/journal",
       icon: BookOpen,
-      eyebrow: "03 / Lab Notes",
-      title: "Engineering Journal",
-      body: "Focused technical write-ups covering how each system orders safety checks, database permissions and deterministic retrieval.",
-      cta: "Read the Journal",
+      eyebrow: "Journal",
+      title: "Engineering Notes",
+      body: "Plain-language notes on how we handled safety checks, database permissions, and lightweight speed across our apps.",
+      cta: "Read the notes",
     },
     {
       to: "/founder",
       icon: UserRound,
-      eyebrow: "04 / Behind the Lab",
-      title: "Founder & Official Contact",
-      body: "Meet Asutosh Mishra, the builder behind Zelivon Labs, along with official email and GitHub links.",
-      cta: "Meet the Founder",
+      eyebrow: "Founder",
+      title: "About Me & Contact",
+      body: "Meet Asutosh Mishra, read the story behind Zelivon Labs, and reach support directly through Gmail or GitHub.",
+      cta: "Meet the founder",
     },
   ];
 
@@ -93,17 +93,17 @@ function ExploreStudio() {
     <section className="section grid-backdrop" aria-labelledby="explore-title">
       <div className="container">
         <div className="section-head">
-          <span className="eyebrow section-index">Inside Zelivon Labs</span>
-          <h2 id="explore-title">Separate spaces, zero clutter.</h2>
+          <span className="eyebrow section-index">Around the Studio</span>
+          <h2 id="explore-title">More about our work.</h2>
           <p className="lead">
-            Explore our company focus, technical journal or founder story on its own dedicated page.
+            Explore the company background, engineering notes, or founder details on their own clean pages.
           </p>
         </div>
         <div className="explore-grid">
           {sections.map((s) => {
             const CardIcon = s.icon;
             return (
-              <Link key={s.to} to={s.to} className="card explore-card ticks">
+              <Link key={s.to} to={s.to} className="card explore-card">
                 <div className="explore-top">
                   <span className="icon-tile">
                     <CardIcon size={20} strokeWidth={1.75} aria-hidden="true" />

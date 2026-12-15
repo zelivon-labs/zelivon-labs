@@ -2,39 +2,39 @@
 
 :root {
   color-scheme: light;
-  --bg: #f8fafc;
+  --bg: #f6faff;
   --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
-  --ink: #0b1224;
+  --surface-2: #edf5ff;
+  --line: #dbeafe;
+  --line-strong: #bfdbfe;
+  --ink: #0c1b33;
   --text: #1e293b;
   --muted: #475569;
   --subtle: #64748b;
-  --navy: #142157;
-  --blue: #2563eb;
-  --blue-soft: #eff6ff;
-  --teal: #0d9488;
-  --teal-soft: #f0fdfa;
+  --navy: #0f294a;
+  --blue: #0284c7;
+  --blue-soft: #e0f2fe;
+  --teal: #0ea5e9;
+  --teal-soft: #f0f9ff;
   --amber: #b45309;
   --amber-soft: #fffbeb;
   --red: #b91c1c;
   --red-soft: #fef2f2;
-  --green: #047857;
-  --green-soft: #ecfdf5;
+  --green: #0284c7;
+  --green-soft: #e0f2fe;
 
-  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
-  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "DM Sans Variable", system-ui, sans-serif;
+  --font-body: "DM Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius: 14px;
   --radius-sm: 9px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(20, 33, 87, 0.14);
-  --shadow-lg: 0 2px 4px rgba(15, 23, 42, 0.04), 0 24px 48px -20px rgba(20, 33, 87, 0.22);
+  --shadow-sm: 0 1px 2px rgba(12, 27, 51, 0.04);
+  --shadow: 0 2px 6px rgba(12, 27, 51, 0.04), 0 12px 28px -14px rgba(2, 132, 199, 0.22);
+  --shadow-lg: 0 4px 10px rgba(12, 27, 51, 0.04), 0 24px 48px -20px rgba(2, 132, 199, 0.26);
   --container: 1200px;
   --header-h: 64px;
-  --brand-gradient: linear-gradient(120deg, var(--navy) 0%, var(--blue) 55%, var(--teal) 100%);
+  --brand-gradient: linear-gradient(120deg, #0369a1 0%, #0284c7 48%, #38bdf8 100%);
 }
 
 *,
@@ -156,7 +156,7 @@ p {
   color: var(--subtle);
 }
 
-/* ---------- Technical grid backdrop ---------- */
+/* ---------- Soft sky wash backdrop ---------- */
 
 .grid-backdrop {
   position: relative;
@@ -168,14 +168,9 @@ p {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: -1px -1px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 78%);
-  opacity: 0.75;
+  background:
+    radial-gradient(ellipse 75% 55% at 15% 15%, rgba(186, 230, 253, 0.45), transparent 68%),
+    radial-gradient(ellipse 65% 50% at 85% 20%, rgba(224, 242, 254, 0.65), transparent 70%);
   pointer-events: none;
 }
 
@@ -307,9 +302,11 @@ p {
   }
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons & Tactile Click Effects ---------- */
 
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -322,25 +319,54 @@ p {
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.36) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  pointer-events: none;
 }
 
 .btn:hover {
   text-decoration: none;
+  transform: translateY(-2px);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.965);
+}
+
+.btn:active::after {
+  opacity: 1;
+  transform: scale(1.6);
+  transition: transform 0.1s ease, opacity 0.1s ease;
 }
 
 .btn-primary {
-  background: var(--navy);
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
   color: #fff;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 6px 16px -8px rgba(20, 33, 87, 0.6);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 8px 20px -8px rgba(2, 132, 199, 0.65);
 }
 
 .btn-primary:hover {
-  background: #1b2c73;
+  background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.24) inset, 0 12px 26px -8px rgba(2, 132, 199, 0.72);
+}
+
+.btn-primary:active {
+  box-shadow: 0 4px 10px -4px rgba(2, 132, 199, 0.55);
 }
 
 .btn-blue {
@@ -349,17 +375,20 @@ p {
 }
 
 .btn-blue:hover {
-  background: #1d4ed8;
+  background: #0369a1;
 }
 
 .btn-secondary {
   background: var(--surface);
   color: var(--navy);
   border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-secondary:hover {
-  border-color: var(--navy);
+  border-color: var(--blue);
+  background: var(--teal-soft);
+  box-shadow: 0 8px 18px -10px rgba(14, 165, 233, 0.35);
 }
 
 .btn-ghost {
@@ -372,6 +401,7 @@ p {
   color: var(--navy);
   border-color: var(--line-strong);
   background: var(--surface);
+  box-shadow: 0 6px 14px -10px rgba(14, 165, 233, 0.28);
 }
 
 .btn-sm {
@@ -425,27 +455,27 @@ p {
 .badge-live {
   color: var(--green);
   background: var(--green-soft);
-  border-color: #a7f3d0;
+  border-color: #7dd3fc;
 }
 
 .badge-source {
   color: var(--navy);
   background: var(--blue-soft);
-  border-color: #bfdbfe;
+  border-color: #bae6fd;
 }
 
 .badge-beta,
 .badge-planned {
   color: var(--blue);
   background: var(--blue-soft);
-  border-color: #bfdbfe;
+  border-color: #bae6fd;
 }
 
 .badge-research,
 .badge-in-research {
-  color: var(--teal);
+  color: #0369a1;
   background: var(--teal-soft);
-  border-color: #99f6e4;
+  border-color: #bae6fd;
 }
 
 .badge-exploring {
@@ -536,27 +566,7 @@ p {
 
 .ticks::before,
 .ticks::after {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-color: var(--line-strong);
-  border-style: solid;
-  pointer-events: none;
-}
-
-.ticks::before {
-  top: -1px;
-  left: -1px;
-  border-width: 1px 0 0 1px;
-  border-top-left-radius: var(--radius);
-}
-
-.ticks::after {
-  bottom: -1px;
-  right: -1px;
-  border-width: 0 1px 1px 0;
-  border-bottom-right-radius: var(--radius);
+  display: none;
 }
 
 /* ---------- Hero ---------- */
@@ -606,7 +616,7 @@ p {
   gap: 28px;
   background:
     linear-gradient(var(--surface), var(--surface)) padding-box,
-    linear-gradient(135deg, #c7d2fe, var(--line) 40%, #99f6e4) border-box;
+    linear-gradient(135deg, #bae6fd, var(--line) 45%, #7dd3fc) border-box;
   border: 1px solid transparent;
   box-shadow: var(--shadow-lg);
 }
@@ -779,7 +789,7 @@ p {
 }
 
 .division-card:hover {
-  border-color: #c7d2fe;
+  border-color: #7dd3fc;
   box-shadow: var(--shadow-lg);
   transform: translateY(-2px);
 }
@@ -810,7 +820,7 @@ p {
   color: #fff;
   background: var(--brand-gradient);
   flex: none;
-  box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.7);
+  box-shadow: 0 8px 18px -10px rgba(2, 132, 199, 0.55);
 }
 
 .division-card h3 {
@@ -1210,7 +1220,7 @@ p {
   border-left: 3px solid var(--teal);
   background: var(--teal-soft);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  color: #134e4a;
+  color: #0c4a6e;
   font-size: 15.5px;
 }
 
@@ -1237,7 +1247,7 @@ p {
 
 .pager a:hover {
   text-decoration: none;
-  border-color: #c7d2fe;
+  border-color: #7dd3fc;
 }
 
 .pager a.next {
@@ -1368,13 +1378,19 @@ p {
   border-radius: var(--radius-sm);
   color: inherit;
   background: var(--surface);
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
 }
 
 .contact-list a:hover {
   text-decoration: none;
-  border-color: #c7d2fe;
+  border-color: #7dd3fc;
   background: var(--blue-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -12px rgba(2, 132, 199, 0.35);
+}
+
+.contact-list a:active {
+  transform: translateY(1px) scale(0.985);
 }
 
 .contact-list .ico {
@@ -2707,8 +2723,8 @@ p {
 }
 
 .approach-col {
-  border-color: rgba(13, 148, 136, 0.28);
-  background: linear-gradient(180deg, rgba(240, 253, 250, 0.55) 0%, var(--surface) 45%);
+  border-color: rgba(14, 165, 233, 0.35);
+  background: linear-gradient(180deg, rgba(224, 242, 254, 0.55) 0%, var(--surface) 45%);
 }
 
 .compare-intro {

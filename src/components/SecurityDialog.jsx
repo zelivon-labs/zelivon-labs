@@ -1,5 +1,7 @@
 import { forwardRef } from "react";
 import { CircleCheck, ShieldCheck, X } from "lucide-react";
+import ExtLink from "./ExtLink.jsx";
+import { gmailComposeUrl } from "../lib/format.js";
 import { studio } from "../content/studio.js";
 
 const SecurityDialog = forwardRef(function SecurityDialog(_props, ref) {
@@ -40,7 +42,9 @@ const SecurityDialog = forwardRef(function SecurityDialog(_props, ref) {
           <h3>Reporting a vulnerability</h3>
           <p style={{ marginTop: 8 }}>{security.reporting}</p>
           <p style={{ marginTop: 8 }}>
-            Security contact: <a href={`mailto:${contact.email}`}>{contact.email}</a>. {security.responseTarget}
+            Security contact:{" "}
+            <ExtLink href={gmailComposeUrl(contact.email, "[SECURITY] Zelivon Labs Report")}>{contact.email}</ExtLink>.{" "}
+            {security.responseTarget}
           </p>
         </div>
       </div>

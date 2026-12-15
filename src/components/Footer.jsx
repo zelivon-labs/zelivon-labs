@@ -4,6 +4,7 @@ import { TriangleAlert } from "lucide-react";
 import { Mark } from "./Logo.jsx";
 import ExtLink from "./ExtLink.jsx";
 import SecurityDialog from "./SecurityDialog.jsx";
+import { gmailComposeUrl } from "../lib/format.js";
 import { githubUrl, studio } from "../content/studio.js";
 import { projects } from "../content/projects.js";
 
@@ -23,7 +24,7 @@ export default function Footer() {
                 <span className="wordmark-sub">LABS</span>
               </span>
             </Link>
-            <p>{studio.tagline}. {studio.thesis}</p>
+            <p>{studio.tagline}. Built cleanly in Odisha, India.</p>
           </div>
 
           <div>
@@ -58,7 +59,7 @@ export default function Footer() {
                 <ExtLink href={githubUrl(studio.contact.githubOrg)}>GitHub</ExtLink>
               </li>
               <li>
-                <a href={`mailto:${studio.contact.email}`}>{studio.contact.email}</a>
+                <ExtLink href={gmailComposeUrl(studio.contact.email, "Inquiry for Zelivon Labs")}>{studio.contact.email}</ExtLink>
               </li>
             </ul>
           </div>

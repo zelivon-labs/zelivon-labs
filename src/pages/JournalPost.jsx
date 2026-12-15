@@ -54,7 +54,7 @@ export default function JournalPost() {
         <footer className="article-foot">
           {project && (
             <Link to={`/projects/${project.id}`} className="text-link">
-              {project.name} technical deep-dive
+              View {project.name} page
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           )}

@@ -19,3 +19,9 @@ export function timeAgo(iso) {
 }
 
 export const isHttpsUrl = (v) => typeof v === "string" && /^https:\/\/\S+$/i.test(v.trim());
+
+export function gmailComposeUrl(email, subject = "") {
+  const params = new URLSearchParams({ view: "cm", fs: "1", to: email });
+  if (subject) params.set("su", subject);
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}

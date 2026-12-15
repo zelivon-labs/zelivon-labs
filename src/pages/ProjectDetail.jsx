@@ -95,8 +95,8 @@ export default function ProjectDetail() {
         )}
 
         {project.whyItMatters?.length > 0 ? (
-          <section className="detail-block card story-card ticks" aria-labelledby="why-title">
-            <span className="eyebrow">01 / Introduction & Why It Matters</span>
+          <section className="detail-block card story-card" aria-labelledby="why-title">
+            <span className="eyebrow">Introduction</span>
             <h2 id="why-title">Why we built {project.name}</h2>
             <div className="story-paras">
               {project.whyItMatters.map((para) => (
@@ -115,7 +115,7 @@ export default function ProjectDetail() {
 
         {(project.beforeProblems?.length > 0 || project.approach?.points?.length > 0) && (
           <section className="detail-block" aria-labelledby="context-title">
-            <span className="eyebrow">02 / Context & Engineering Boundaries</span>
+            <span className="eyebrow">Background & Approach</span>
             <h2 id="context-title">The gap before {project.name}, and how we approached it</h2>
             <div className="compare-grid">
               {project.beforeProblems?.length > 0 && (
@@ -157,11 +157,11 @@ export default function ProjectDetail() {
 
         {project.capabilities?.length > 0 && (
           <section className="detail-block" aria-labelledby="deliver-title">
-            <span className="eyebrow">03 / Capabilities</span>
+            <span className="eyebrow">Features</span>
             <h2 id="deliver-title">What {project.name} delivers today</h2>
             <div className="capabilities-grid">
               {project.capabilities.map((cap, idx) => (
-                <article className="card capability-card ticks" key={cap.title}>
+                <article className="card capability-card" key={cap.title}>
                   <div className="capability-head">
                     <span className="capability-num">{String(idx + 1).padStart(2, "0")}</span>
                     <CheckCircle2 size={16} color="var(--teal)" aria-hidden="true" />
@@ -183,14 +183,14 @@ export default function ProjectDetail() {
 
         {project.pipeline?.length > 0 && (
           <section className="detail-block" aria-labelledby="arch-title">
-            <span className="eyebrow">04 / Architecture Flow</span>
+            <span className="eyebrow">System Flow</span>
             <h2 id="arch-title">How a request moves through {project.name}</h2>
             <ArchitectureFlow stages={project.pipeline} name={project.name} />
           </section>
         )}
 
         <section className="detail-block" aria-labelledby="specs-title">
-          <span className="eyebrow">05 / Materials & Verified Specifications</span>
+          <span className="eyebrow">Materials & Specifications</span>
           <h2 id="specs-title">How it is built</h2>
 
           {project.materials?.length > 0 && (
@@ -266,7 +266,7 @@ export default function ProjectDetail() {
         {project.impact && (
           <section className="detail-block card impact-card" aria-labelledby="impact-title">
             <div className="impact-head">
-              <span className="eyebrow">06 / Impact & Honest Perspective</span>
+              <span className="eyebrow">Impact & Current State</span>
               <StatusBadge status={project.status} />
             </div>
             <h2 id="impact-title">Where {project.name} stands today</h2>

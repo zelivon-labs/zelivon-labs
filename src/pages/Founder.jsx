@@ -1,23 +1,63 @@
+import { useState } from "react";
 import { Link } from "react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { Mark } from "../components/Logo.jsx";
 import ExtLink from "../components/ExtLink.jsx";
 import { GithubIcon, LinkedinIcon } from "../lib/icons.jsx";
-import { isHttpsUrl } from "../lib/format.js";
+import { gmailComposeUrl, isHttpsUrl } from "../lib/format.js";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import { githubUrl, studio } from "../content/studio.js";
 import { founder } from "../content/founder.js";
 
 export default function Founder() {
   usePageMeta("About Me");
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const { contact } = studio;
   const { education, photo } = founder;
   const contactItems = [
-    { href: `mailto:${contact.email}`, label: "Official Email", value: contact.email, icon: <Mail size={17} /> },
-    { href: githubUrl(contact.githubOrg), label: "GitHub Organization", value: `github.com/${contact.githubOrg}`, icon: <GithubIcon size={17} /> },
-    { href: githubUrl(contact.githubFounder), label: "Personal GitHub", value: `@${contact.githubFounder}`, icon: <GithubIcon size={17} /> },
-    { href: contact.linkedinUrl, label: "LinkedIn", value: "LinkedIn profile", icon: <LinkedinIcon size={17} /> },
+    {
+      href: gmailComposeUrl(contact.email, "Inquiry for Zelivon Labs"),
+      label: "Email via Gmail",
+      value: contact.email,
+      icon: <Mail size={17} />,
+    },
+    {
+      href: githubUrl(contact.githubOrg),
+      label: "GitHub Organization",
+      value: `github.com/${contact.githubOrg}`,
+      icon: <GithubIcon size={17} />,
+    },
+    {
+      href: githubUrl(contact.githubFounder),
+      label: "Personal GitHub",
+      value: `@${contact.githubFounder}`,
+      icon: <GithubIcon size={17} />,
+    },
+    {
+      href: contact.linkedinUrl,
+      label: "LinkedIn",
+      value: "LinkedIn profile",
+      icon: <LinkedinIcon size={17} />,
+    },
   ];
+
+  const onCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = contact.email;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2200);
+  };
 
   return (
     <div>
@@ -32,7 +72,7 @@ export default function Founder() {
           </span>
           <h1>{founder.headline || "Building useful software from my college desk."}</h1>
           <p className="lead">
-            Who I am, why I started Zelivon Labs, what I am learning, and how you can reach me.
+            Who I am, why I started Zelivon Labs, and how you can reach me.
           </p>
         </div>
       </div>
@@ -40,7 +80,7 @@ export default function Founder() {
       <section className="section">
         <div className="container">
           <div className="founder-grid">
-            <article className="card founder-card ticks">
+            <article className="card founder-card">
               <div className="founder-id">
                 {photo?.jpg ? (
                   <picture className="founder-portrait">
@@ -98,11 +138,11 @@ export default function Founder() {
                 Get in touch
               </h2>
               <p style={{ color: "var(--muted)", fontSize: 15 }}>
-                If you have feedback, a question about any project, or want to report a bug or safety issue, please send an email.
+                Click email below to open Gmail directly in your browser, or copy the support address in one tap.
               </p>
               <ul className="contact-list">
                 {contactItems
-                  .filter((item) => isHttpsUrl(item.href) || item.href.startsWith("mailto:"))
+                  .filter((item) => isHttpsUrl(item.href))
                   .map((item) => (
                     <li key={item.label}>
                       <ExtLink href={item.href}>
@@ -116,6 +156,10 @@ export default function Founder() {
                     </li>
                   ))}
               </ul>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={onCopyEmail} style={{ justifySelf: "start" }}>
+                {copiedEmail ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                {copiedEmail ? `Copied ${contact.email}` : "Copy email address"}
+              </button>
               <div style={{ marginTop: 12, paddingTop: 16, borderTop: "1px solid var(--line)" }}>
                 <Link to="/company" className="text-link">
                   Read more about Zelivon Labs
@@ -128,9 +172,9 @@ export default function Founder() {
           {founder.principles?.length > 0 && (
             <div style={{ marginTop: 32 }}>
               <div className="explore-grid">
-                {founder.principles.map((item, idx) => (
-                  <article className="card explore-card ticks" key={item.title}>
-                    <span className="eyebrow">{String(idx + 1).padStart(2, "0")} / How I Build</span>
+                {founder.principles.map((item) => (
+                  <article className="card explore-card" key={item.title}>
+                    <span className="eyebrow">How I Build</span>
                     <h3>{item.title}</h3>
                     <p>{item.detail}</p>
                   </article>
