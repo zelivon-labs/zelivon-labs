@@ -112,47 +112,49 @@ export default function Header() {
                     <ChevronDown size={15} className="nav-chevron" aria-hidden="true" />
                   </button>
 
-                  <div className="projects-slider" id="projects-dropdown-panel" role="region" aria-label="Zelivon Labs projects">
-                    <div className="projects-slider-inner">
-                      <div className="projects-slider-head">
-                        <span className="eyebrow">Projects</span>
-                        <Link
-                          to="/#divisions"
-                          className="slider-all-link"
-                          onClick={() => {
-                            setProjectsOpen(false);
-                            setOpen(false);
-                          }}
-                        >
-                          Overview
-                          <ArrowRight size={13} aria-hidden="true" />
-                        </Link>
-                      </div>
-                      <ul className="projects-slider-list">
-                        {projects.map((p) => (
-                          <li key={p.id}>
-                            <Link
-                              to={`/projects/${p.id}`}
-                              className={`slider-project-item${pathname === `/projects/${p.id}` ? " active" : ""}`}
-                              onClick={() => {
-                                setProjectsOpen(false);
-                                setOpen(false);
-                              }}
-                            >
-                              <ProjectLogo project={p} size={40} className="slider-icon" />
-                              <span className="slider-project-copy">
-                                <span className="slider-project-top">
-                                  <strong>{p.name}</strong>
-                                  <StatusBadge status={p.status} />
+                  <div className="projects-slider" id="projects-dropdown-panel" role="region" aria-label="Zelivon Labs projects" aria-hidden={!projectsOpen}>
+                    {projectsOpen && (
+                      <div className="projects-slider-inner">
+                        <div className="projects-slider-head">
+                          <span className="eyebrow">Projects</span>
+                          <Link
+                            to="/#divisions"
+                            className="slider-all-link"
+                            onClick={() => {
+                              setProjectsOpen(false);
+                              setOpen(false);
+                            }}
+                          >
+                            Overview
+                            <ArrowRight size={13} aria-hidden="true" />
+                          </Link>
+                        </div>
+                        <ul className="projects-slider-list">
+                          {projects.map((p) => (
+                            <li key={p.id}>
+                              <Link
+                                to={`/projects/${p.id}`}
+                                className={`slider-project-item${pathname === `/projects/${p.id}` ? " active" : ""}`}
+                                onClick={() => {
+                                  setProjectsOpen(false);
+                                  setOpen(false);
+                                }}
+                              >
+                                <ProjectLogo project={p} size={40} className="slider-icon" />
+                                <span className="slider-project-copy">
+                                  <span className="slider-project-top">
+                                    <strong>{p.name}</strong>
+                                    <StatusBadge status={p.status} />
+                                  </span>
+                                  <span className="slider-project-desc">{p.tagline}</span>
                                 </span>
-                                <span className="slider-project-desc">{p.tagline}</span>
-                              </span>
-                              <ArrowRight size={15} className="slider-go" aria-hidden="true" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                                <ArrowRight size={15} className="slider-go" aria-hidden="true" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                 </div>
               );
@@ -181,7 +183,12 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="primary-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => {
+              setOpen((v) => {
+                if (v) setProjectsOpen(false);
+                return !v;
+              });
+            }}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
