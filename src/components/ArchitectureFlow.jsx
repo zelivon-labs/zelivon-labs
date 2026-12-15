@@ -2,12 +2,12 @@ import { useState } from "react";
 
 // Interactive architecture flow built from a project's `pipeline` stages in projects.js.
 export const kindColors = {
-  client: { color: "#142157", label: "Client" },
-  safety: { color: "#0D9488", label: "Safety" },
-  edge: { color: "#2563EB", label: "Edge" },
+  client: { color: "#0F294A", label: "Client" },
+  safety: { color: "#0284C7", label: "Safety" },
+  edge: { color: "#0EA5E9", label: "Edge" },
   data: { color: "#475569", label: "Data" },
-  ai: { color: "#4F46E5", label: "Inference" },
-  output: { color: "#0E7490", label: "Output" },
+  ai: { color: "#0369A1", label: "Inference" },
+  output: { color: "#38BDF8", label: "Output" },
 };
 
 const kindOf = (k) => kindColors[k] || { color: "#64748B", label: k || "Stage" };

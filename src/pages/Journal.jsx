@@ -4,7 +4,10 @@ import { usePageMeta } from "../lib/usePageMeta.js";
 import { sortedPosts } from "../content/journal.js";
 
 export default function Journal() {
-  usePageMeta("Engineering Journal");
+  usePageMeta("Engineering Journal", {
+  description:
+    "Engineering notes, release updates, and architectural writeups from Zelivon Labs.",
+});
   const all = sortedPosts();
   const categories = useMemo(() => ["All", ...new Set(all.map((p) => p.category))], [all]);
   const [filter, setFilter] = useState("All");

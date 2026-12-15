@@ -12,12 +12,14 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
   const closeTimer = useRef(null);
+  const openedByHover = useRef(false);
   const dropdownRef = useRef(null);
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
     setOpen(false);
     setProjectsOpen(false);
+    openedByHover.current = false;
   }, [pathname, hash]);
 
   useEffect(() => {
@@ -25,11 +27,13 @@ export default function Header() {
       if (e.key === "Escape") {
         setProjectsOpen(false);
         setOpen(false);
+        openedByHover.current = false;
       }
     };
     const onPointerDown = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setProjectsOpen(false);
+        openedByHover.current = false;
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -50,14 +54,29 @@ export default function Header() {
     return pathname === path && hash === `#${anchor}`;
   };
 
-  const openMenu = () => {
+  const openFromHover = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    setProjectsOpen(true);
+    if (!projectsOpen) {
+      openedByHover.current = true;
+      setProjectsOpen(true);
+    }
   };
 
   const scheduleClose = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setProjectsOpen(false), 150);
+    closeTimer.current = setTimeout(() => {
+      setProjectsOpen(false);
+      openedByHover.current = false;
+    }, 150);
+  };
+
+  const onTriggerClick = () => {
+    if (projectsOpen && openedByHover.current) {
+      openedByHover.current = false;
+      return;
+    }
+    openedByHover.current = false;
+    setProjectsOpen((v) => !v);
   };
 
   const isDesktop = () => typeof window !== "undefined" && window.matchMedia("(min-width: 901px)").matches;
@@ -74,11 +93,11 @@ export default function Header() {
                   key={item.label}
                   ref={dropdownRef}
                   className={`nav-dropdown${projectsOpen ? " open" : ""}`}
-                  onMouseEnter={() => {
-                    if (isDesktop()) openMenu();
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "mouse" && isDesktop()) openFromHover();
                   }}
-                  onMouseLeave={() => {
-                    if (isDesktop()) scheduleClose();
+                  onPointerLeave={(e) => {
+                    if (e.pointerType === "mouse" && isDesktop()) scheduleClose();
                   }}
                 >
                   <button
@@ -87,7 +106,7 @@ export default function Header() {
                     aria-expanded={projectsOpen}
                     aria-controls="projects-dropdown-panel"
                     aria-current={isCurrent(item) ? "page" : undefined}
-                    onClick={() => setProjectsOpen((v) => !v)}
+                    onClick={onTriggerClick}
                   >
                     <span>{item.label}</span>
                     <ChevronDown size={15} className="nav-chevron" aria-hidden="true" />
@@ -96,7 +115,7 @@ export default function Header() {
                   <div className="projects-slider" id="projects-dropdown-panel" role="region" aria-label="Zelivon Labs projects">
                     <div className="projects-slider-inner">
                       <div className="projects-slider-head">
-                        <span className="eyebrow">Product Divisions</span>
+                        <span className="eyebrow">Projects</span>
                         <Link
                           to="/#divisions"
                           className="slider-all-link"

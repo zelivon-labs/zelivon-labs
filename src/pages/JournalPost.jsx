@@ -10,7 +10,10 @@ import NotFound from "./NotFound.jsx";
 export default function JournalPost() {
   const { slug } = useParams();
   const post = getPost(slug);
-  usePageMeta(post ? post.title : "Not Found");
+  usePageMeta(post ? post.title : "Not Found", {
+  description: post?.summary,
+  noindex: !post,
+});
   if (!post) return <NotFound />;
 
   const all = sortedPosts();

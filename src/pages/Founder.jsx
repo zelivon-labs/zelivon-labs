@@ -10,7 +10,10 @@ import { githubUrl, studio } from "../content/studio.js";
 import { founder } from "../content/founder.js";
 
 export default function Founder() {
-  usePageMeta("About Me");
+  usePageMeta("About Me", {
+  description:
+    "About Asutosh Mishra, CSE (AI & ML) student at NIST Berhampur and founder of Zelivon Labs.",
+});
   const [copiedEmail, setCopiedEmail] = useState(false);
   const { contact } = studio;
   const { education, photo } = founder;

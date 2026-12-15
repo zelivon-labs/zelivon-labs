@@ -7,7 +7,10 @@ import { studio } from "../content/studio.js";
 import { projects } from "../content/projects.js";
 
 export default function Company() {
-  usePageMeta("Company & Focus");
+  usePageMeta("Company & Focus", {
+  description:
+    "How Zelivon Labs builds, organizes, and operates independent AI software divisions.",
+});
 
   return (
     <div>

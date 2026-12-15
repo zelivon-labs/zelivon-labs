@@ -31,7 +31,6 @@ export function ProjectLogo({ project, size = 44, className = "" }) {
           width={size}
           height={size}
           className="project-logo-img"
-          loading="lazy"
         />
       </span>
     );
