@@ -1335,7 +1335,7 @@ p {
   gap: 18px;
 }
 
-.founder-id img {
+.founder-id > picture:not(.founder-portrait) img {
   width: 64px;
   height: 64px;
   padding: 10px;
@@ -1344,9 +1344,11 @@ p {
   background: var(--bg);
 }
 
+.founder-id h2,
 .founder-id h3 {
-  font-size: 26px;
+  font-size: clamp(22px, 2.5vw, 26px);
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .founder-id p {
@@ -3004,15 +3006,17 @@ p {
 .founder-id .founder-portrait,
 .founder-portrait {
   display: block;
-  width: 96px;
-  height: 96px;
+  width: 104px;
+  height: 104px;
   padding: 0;
   flex-shrink: 0;
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  box-shadow: var(--shadow-sm);
+  border: 2px solid #bae6fd;
+  background: #0b1220;
+  box-shadow:
+    0 12px 26px -12px rgba(2, 132, 199, 0.35),
+    0 0 0 4px rgba(14, 165, 233, 0.08);
 }
 
 .founder-id .founder-portrait img,
@@ -3024,6 +3028,17 @@ p {
   border-radius: 0;
   background: transparent;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: 50% 42%;
+  transform: scale(1.26);
+  transform-origin: 50% 46%;
   display: block;
+}
+
+@media (max-width: 480px) {
+  .founder-id .founder-portrait,
+  .founder-portrait {
+    width: 88px;
+    height: 88px;
+    border-radius: 16px;
+  }
 }

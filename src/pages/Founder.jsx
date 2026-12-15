@@ -88,7 +88,7 @@ export default function Founder() {
                 {photo?.jpg ? (
                   <picture className="founder-portrait">
                     {photo.webp && <source srcSet={photo.webp} type="image/webp" />}
-                    <img src={photo.jpg} alt={photo.alt || founder.name} width={92} height={92} />
+                    <img src={photo.jpg} alt={photo.alt || founder.name} width={104} height={104} />
                   </picture>
                 ) : (
                   <Mark size={64} />
