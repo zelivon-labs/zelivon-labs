@@ -9,7 +9,7 @@ import { githubUrl, studio } from "../content/studio.js";
 import { founder } from "../content/founder.js";
 
 export default function Founder() {
-  usePageMeta("Founder & Contact | Zelivon Labs");
+  usePageMeta("Founder & Contact");
   const { contact } = studio;
   const { education } = founder;
   const contactItems = [
@@ -30,9 +30,9 @@ export default function Founder() {
           <span className="eyebrow" style={{ display: "block", marginTop: 18 }}>
             About Me & Official Contact
           </span>
-          <h1>Built by one engineer, in the open.</h1>
+          <h1>{founder.headline || "Built by one engineer, in the open."}</h1>
           <p className="lead">
-            The person behind Zelivon Labs, current academic background, engineering focus areas and direct contact channels.
+            The person behind Zelivon Labs, current academic background, engineering principles and official contact channels.
           </p>
         </div>
       </div>
@@ -117,6 +117,20 @@ export default function Founder() {
               </div>
             </aside>
           </div>
+
+          {founder.principles?.length > 0 && (
+            <div style={{ marginTop: 32 }}>
+              <div className="explore-grid">
+                {founder.principles.map((item, idx) => (
+                  <article className="card explore-card ticks" key={item.title}>
+                    <span className="eyebrow">{String(idx + 1).padStart(2, "0")} / Builder Principle</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.detail}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </div>

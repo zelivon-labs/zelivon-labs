@@ -7,19 +7,33 @@ import { studio } from "../content/studio.js";
 import { projects } from "../content/projects.js";
 
 export default function Company() {
-  usePageMeta("Company & Focus | Zelivon Labs");
+  usePageMeta("Company & Focus");
 
   return (
     <div>
       <div className="grid-backdrop">
         <div className="container page-head">
-          <span className="eyebrow">01 / Parent Organization & Focus</span>
+          <span className="eyebrow">01 / About Zelivon Labs</span>
           <h1>What Zelivon Labs builds, and why it is built this way.</h1>
-          <p className="lead">
-            {studio.description} Each division runs as a focused product under one shared standard: {studio.thesis}
-          </p>
+          <p className="lead">{studio.description}</p>
         </div>
       </div>
+
+      {studio.companyStory?.length > 0 && (
+        <section className="section" style={{ paddingBottom: 0 }}>
+          <div className="container">
+            <div className="card story-card ticks">
+              <span className="eyebrow">Who We Are</span>
+              <h2>An independent software lab built around real constraints.</h2>
+              <div className="story-paras">
+                {studio.companyStory.map((para) => (
+                  <p key={para.slice(0, 32)}>{para}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section" aria-labelledby="structure-title">
         <div className="container">
@@ -79,7 +93,7 @@ export default function Company() {
             <div>
               <span className="eyebrow">Next</span>
               <h3 style={{ marginTop: 6, fontSize: 22 }}>Meet the founder behind Zelivon Labs</h3>
-              <p style={{ color: "var(--muted)", marginTop: 4 }}>Read the background story, focus areas and official contact channels.</p>
+              <p style={{ color: "var(--muted)", marginTop: 4 }}>Read the background story, builder principles and official contact channels.</p>
             </div>
             <div className="hero-actions">
               <Link to="/founder" className="btn btn-primary">

@@ -27,7 +27,7 @@ import NotFound from "./NotFound.jsx";
 export default function ProjectDetail() {
   const { id } = useParams();
   const project = getProject(id);
-  usePageMeta(project ? `${project.name} | Zelivon Labs` : "Not Found");
+  usePageMeta(project ? project.name : "Not Found");
   if (!project) return <NotFound />;
 
   const index = projects.indexOf(project);

@@ -7,7 +7,11 @@ export const studio = {
   thesis:
     "Safety boundaries and privacy-first architecture come before generative AI.",
   description:
-    "Zelivon Labs is an independent product and research studio building practical software engineered for everyday hardware, low-bandwidth networks and free public access.",
+    "Zelivon Labs is an independent product and research studio founded in Odisha, India—building practical, lightweight software for everyday phones, low-bandwidth networks and free public access.",
+  companyStory: [
+    "Zelivon Labs operates as a focused parent organization overseeing independent software divisions: Swasth AI for multilingual public health guidance, TeamSpace for calm team collaboration, and Tiny Brain for free, compact AI assistance.",
+    "Started independently with zero outside funding, the studio proves that careful architecture and clear restraint can outperform bloated software. Each product is built around real-world constraints—ordinary smartphones, patchy mobile internet, strict privacy boundaries and zero user paywalls.",
+  ],
   siteUrl: "https://zelivon-labs.pages.dev",
   copyrightYear: 2026,
 
