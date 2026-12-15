@@ -9,13 +9,13 @@ import { githubUrl, studio } from "../content/studio.js";
 import { founder } from "../content/founder.js";
 
 export default function Founder() {
-  usePageMeta("Founder & Contact");
+  usePageMeta("About Me");
   const { contact } = studio;
-  const { education } = founder;
+  const { education, photo } = founder;
   const contactItems = [
     { href: `mailto:${contact.email}`, label: "Official Email", value: contact.email, icon: <Mail size={17} /> },
     { href: githubUrl(contact.githubOrg), label: "GitHub Organization", value: `github.com/${contact.githubOrg}`, icon: <GithubIcon size={17} /> },
-    { href: githubUrl(contact.githubFounder), label: "Founder on GitHub", value: `@${contact.githubFounder}`, icon: <GithubIcon size={17} /> },
+    { href: githubUrl(contact.githubFounder), label: "Personal GitHub", value: `@${contact.githubFounder}`, icon: <GithubIcon size={17} /> },
     { href: contact.linkedinUrl, label: "LinkedIn", value: "LinkedIn profile", icon: <LinkedinIcon size={17} /> },
   ];
 
@@ -28,11 +28,11 @@ export default function Founder() {
             Home
           </Link>
           <span className="eyebrow" style={{ display: "block", marginTop: 18 }}>
-            About Me & Official Contact
+            About Me & Contact
           </span>
-          <h1>{founder.headline || "Built by one engineer, in the open."}</h1>
+          <h1>{founder.headline || "Building useful software from my college desk."}</h1>
           <p className="lead">
-            The person behind Zelivon Labs, current academic background, engineering principles and official contact channels.
+            Who I am, why I started Zelivon Labs, what I am learning, and how you can reach me.
           </p>
         </div>
       </div>
@@ -42,7 +42,14 @@ export default function Founder() {
           <div className="founder-grid">
             <article className="card founder-card ticks">
               <div className="founder-id">
-                <Mark size={64} />
+                {photo?.jpg ? (
+                  <picture className="founder-portrait">
+                    {photo.webp && <source srcSet={photo.webp} type="image/webp" />}
+                    <img src={photo.jpg} alt={photo.alt || founder.name} width={92} height={92} />
+                  </picture>
+                ) : (
+                  <Mark size={64} />
+                )}
                 <div>
                   <h2>{founder.name}</h2>
                   <p>{founder.role}</p>
@@ -50,7 +57,7 @@ export default function Founder() {
               </div>
               <dl className="founder-facts">
                 <div>
-                  <dt>Program</dt>
+                  <dt>Course</dt>
                   <dd>{education.degree}</dd>
                 </div>
                 <div>
@@ -58,11 +65,11 @@ export default function Founder() {
                   <dd>{education.year}</dd>
                 </div>
                 <div>
-                  <dt>Institution</dt>
+                  <dt>College</dt>
                   <dd>{education.institution}</dd>
                 </div>
                 <div>
-                  <dt>Location</dt>
+                  <dt>Place</dt>
                   <dd>{education.location}</dd>
                 </div>
               </dl>
@@ -73,7 +80,7 @@ export default function Founder() {
               </div>
               {founder.focus?.length > 0 && (
                 <div>
-                  <p className="mini-head">Focus areas</p>
+                  <p className="mini-head">What I work on</p>
                   <div className="chips">
                     {founder.focus.map((f) => (
                       <span className="chip" key={f}>
@@ -91,7 +98,7 @@ export default function Founder() {
                 Get in touch
               </h2>
               <p style={{ color: "var(--muted)", fontSize: 15 }}>
-                For project feedback, questions or security disclosures across any Zelivon Labs product, email is the official route.
+                If you have feedback, a question about any project, or want to report a bug or safety issue, please send an email.
               </p>
               <ul className="contact-list">
                 {contactItems
@@ -111,7 +118,7 @@ export default function Founder() {
               </ul>
               <div style={{ marginTop: 12, paddingTop: 16, borderTop: "1px solid var(--line)" }}>
                 <Link to="/company" className="text-link">
-                  See what Zelivon Labs builds and focuses on
+                  Read more about Zelivon Labs
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
@@ -123,7 +130,7 @@ export default function Founder() {
               <div className="explore-grid">
                 {founder.principles.map((item, idx) => (
                   <article className="card explore-card ticks" key={item.title}>
-                    <span className="eyebrow">{String(idx + 1).padStart(2, "0")} / Builder Principle</span>
+                    <span className="eyebrow">{String(idx + 1).padStart(2, "0")} / How I Build</span>
                     <h3>{item.title}</h3>
                     <p>{item.detail}</p>
                   </article>

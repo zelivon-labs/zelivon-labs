@@ -2934,3 +2934,25 @@ p {
   object-fit: cover;
   display: block;
 }
+
+
+/* ---------- Founder Portrait ---------- */
+
+.founder-portrait {
+  display: block;
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-sm);
+}
+
+.founder-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

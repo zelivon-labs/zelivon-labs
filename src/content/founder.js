@@ -1,10 +1,14 @@
 // About Me. Edit freely: every field here renders on the Founder page (/founder).
-// Keep it factual. Paragraphs in `narrative` render in order.
 
 export const founder = {
   name: "Asutosh Mishra",
-  role: "Founder & Sole Builder, Zelivon Labs",
-  headline: "Building practical systems independently from a B.Tech desk.",
+  role: "Founder & Builder, Zelivon Labs",
+  headline: "Building useful software from my college desk.",
+  photo: {
+    webp: "/founder/asutosh-mishra.webp",
+    jpg: "/founder/asutosh-mishra.jpg",
+    alt: "Asutosh Mishra, Founder of Zelivon Labs",
+  },
   education: {
     degree: "B.Tech, Computer Science & Engineering (AI & ML)",
     year: "2nd Year",
@@ -12,33 +16,34 @@ export const founder = {
     location: "Odisha, India",
   },
   narrative: [
-    "I am Asutosh Mishra, a second-year B.Tech Computer Science and Engineering (AI & ML) student at NIST, Berhampur, Odisha, and the sole builder behind Zelivon Labs.",
-    "Zelivon Labs did not start with funding, an office or a large team. It started from a simple habit: noticing everyday problems around me—rural families struggling with medical language barriers, small student teams losing track of tasks and files across scattered chats, and learners blocked by expensive AI paywalls—and deciding to build working solutions step by step.",
-    "Working solo alongside AI engineering tools, I handle every layer end-to-end: system design, backend rules, database security, web interfaces, native Android packaging, testing and documentation. Every division under Zelivon Labs is public on GitHub so anyone can inspect how it works rather than taking claims on faith.",
-    "My goal through college and beyond is steady, disciplined execution: keep software honest, lightweight and free to use, keep learning strong engineering fundamentals, and ship products that genuinely help real people.",
+    "Hi, I am Asutosh Mishra. I am a second-year B.Tech student in Computer Science and Engineering (AI & ML) at NIST, Berhampur, Odisha, and I started Zelivon Labs on my own.",
+    "I do not have outside investors, a large team, or an office yet. When I started, I just had curiosity and a simple habit: whenever I saw an everyday problem around me, I tried to build something useful for it.",
+    "That is how these three projects came to life. Families in rural Odisha needed simple health guidance in Odia and Hindi, not only English. Small student teams needed one calm place for chats, tasks, and files instead of jumping across five apps. Learners needed free study and coding help without monthly fees.",
+    "I build everything step by step with AI tools as my coding partner, checking the logic, safety rules, privacy, and tests carefully myself. Every project under Zelivon Labs is open on GitHub so anyone can check the real work directly.",
+    "I am still learning every day alongside my college studies. My goal is simple: keep building honest, lightweight software that works well on ordinary phones and grows steadily into a real company over time.",
   ],
   principles: [
     {
-      title: "Proof Over Polish",
+      title: "Real Work Over Big Claims",
       detail:
-        "Real automated tests, clean architecture and live working deployments matter more than inflated claims or marketing noise.",
+        "Working live apps, clear code, and honest testing matter more to me than loud promises or fancy buzzwords.",
     },
     {
-      title: "Designed for Real Constraints",
+      title: "Made for Normal Phones",
       detail:
-        "If an app works reliably on an ordinary phone over weak mobile data, it works everywhere else effortlessly.",
+        "If an app runs smoothly on an everyday phone with slow mobile data, it will work well for everyone else too.",
     },
     {
-      title: "Long-Term Ownership",
+      title: "One Careful Step at a Time",
       detail:
-        "Every project is structured cleanly under Zelivon Labs so it can grow steadily from a student studio into a lasting technology company.",
+        "Each project is kept simple and clean under Zelivon Labs so it can grow steadily from college into the future.",
     },
   ],
   focus: [
-    "Lightweight, low-bandwidth web systems",
-    "Role-based data isolation & privacy",
-    "Deterministic safety layers for AI products",
-    "Compact, inspectable language models",
-    "Multilingual & offline-ready mobile experiences",
+    "Fast websites for slow networks",
+    "Simple, private data rules",
+    "Safety checks before AI replies",
+    "Small, free AI tools",
+    "Multilingual and offline mobile apps",
   ],
 };
