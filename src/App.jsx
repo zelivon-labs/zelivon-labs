@@ -8,7 +8,6 @@ import Founder from "./pages/Founder.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
 import Journal from "./pages/Journal.jsx";
 import JournalPost from "./pages/JournalPost.jsx";
-import Control from "./pages/Control.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 export default function App() {
@@ -27,7 +26,6 @@ export default function App() {
           <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/journal" element={<Journal />} />
           <Route path="/journal/:slug" element={<JournalPost />} />
-          <Route path="/control" element={<Control />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

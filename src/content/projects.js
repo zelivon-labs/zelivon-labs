@@ -1,5 +1,5 @@
 // Product divisions. Add a new object to `projects` and it renders automatically in the
-// divisions grid, the header Projects slider, /projects/:id, the hero status pill, /api/health and /control.
+// divisions grid, the header Projects slider, /projects/:id, the hero status pill and /api/health.
 // Pure data only (no JSX, no asset imports): this file is also imported by functions/api/health.js.
 
 export const projects = [

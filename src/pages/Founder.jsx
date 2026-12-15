@@ -62,7 +62,7 @@ export default function Founder() {
                 </div>
                 <div>
                   <dt>Founded</dt>
-                  <dd>{studio.copyrightYear}</dd>
+                  <dd>{founder.foundedDate || studio.copyrightYear}</dd>
                 </div>
                 <div>
                   <dt>College</dt>

@@ -8,7 +8,6 @@ import { studio } from "../content/studio.js";
 import { projects } from "../content/projects.js";
 
 function Hero() {
-  const liveCount = projects.filter((p) => p.links?.live).length;
   return (
     <section className="hero grid-backdrop" aria-labelledby="hero-title">
       <div className="container hero-grid">
@@ -35,20 +34,6 @@ function Hero() {
             <span className="eyebrow">github.com/{studio.contact.githubOrg}</span>
           </div>
           <FullLogo />
-          <div className="hero-facts">
-            <div>
-              <strong>{projects.length}</strong>
-              <span>Product divisions</span>
-            </div>
-            <div>
-              <strong>{liveCount}</strong>
-              <span>Live deployments</span>
-            </div>
-            <div>
-              <strong>0</strong>
-              <span>Client-side credentials</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>

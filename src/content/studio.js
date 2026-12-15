@@ -29,7 +29,7 @@ export const studio = {
     linkedinUrl: "", // Optional. Paste a full https://www.linkedin.com/... URL to show it; empty hides it.
   },
 
-  // Primary navigation. The owner console (/control) is intentionally not listed here.
+  // Primary navigation.
   nav: [
     { label: "Projects", href: "/#divisions", type: "projects" },
     { label: "Company", href: "/company" },
@@ -72,12 +72,6 @@ export const studio = {
     reporting:
       "Please do not open a public GitHub issue for security vulnerabilities. Report them privately by email with the subject line [SECURITY] <Repository> - <Short Summary>, including the affected repository or endpoint, steps to reproduce and potential impact.",
     responseTarget: "We aim to acknowledge reports within 48 hours.",
-  },
-
-  // Owner console defaults (public data only).
-  control: {
-    githubCacheMinutes: 15,
-    extraRepos: ["zelivon-labs"],
   },
 };
 

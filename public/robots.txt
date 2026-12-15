@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /control
 Disallow: /api/
 
 Sitemap: https://zelivon-labs.pages.dev/sitemap.xml

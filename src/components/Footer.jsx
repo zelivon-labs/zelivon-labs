@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router";
-import { TerminalSquare, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import { Mark } from "./Logo.jsx";
 import ExtLink from "./ExtLink.jsx";
 import SecurityDialog from "./SecurityDialog.jsx";
@@ -80,10 +80,6 @@ export default function Footer() {
           <span>
             &copy; {studio.copyrightYear} {studio.name}. All rights reserved.
           </span>
-          <Link to="/control" className="owner-link">
-            <TerminalSquare size={13} aria-hidden="true" />
-            Owner Console
-          </Link>
         </div>
       </div>
       <SecurityDialog ref={dialogRef} />
