@@ -61,8 +61,8 @@ export default function Founder() {
                   <dd>{education.degree}</dd>
                 </div>
                 <div>
-                  <dt>Year</dt>
-                  <dd>{education.year}</dd>
+                  <dt>Founded</dt>
+                  <dd>{studio.copyrightYear}</dd>
                 </div>
                 <div>
                   <dt>College</dt>
