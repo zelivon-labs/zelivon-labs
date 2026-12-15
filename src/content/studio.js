@@ -8,7 +8,7 @@ export const studio = {
     "Safety boundaries and privacy-first architecture come before generative AI.",
   description:
     "Zelivon Labs is an independent product and research studio building practical software engineered for everyday hardware, low-bandwidth networks and free public access.",
-  siteUrl: "", // Set to the production URL once deployed. Leave empty until then.
+  siteUrl: "https://zelivon-labs.pages.dev",
   copyrightYear: 2026,
 
   brand: {
