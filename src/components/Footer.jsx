@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { Link } from "react-router";
-import { TriangleAlert } from "lucide-react";
 import { Mark } from "./Logo.jsx";
 import ExtLink from "./ExtLink.jsx";
 import SecurityDialog from "./SecurityDialog.jsx";
@@ -10,7 +9,6 @@ import { projects } from "../content/projects.js";
 
 export default function Footer() {
   const dialogRef = useRef(null);
-  const clinical = projects.filter((p) => p.disclaimer);
 
   return (
     <footer className="site-footer">
@@ -64,17 +62,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
-            {clinical.map((p) => (
-              <div className="disclaimer" key={p.id}>
-                <strong>
-                  <TriangleAlert size={13} aria-hidden="true" />
-                  {p.name} Clinical Advisory
-                </strong>
-                {p.disclaimer}
-              </div>
-            ))}
-          </div>
         </div>
 
         <div className="footer-bottom">
