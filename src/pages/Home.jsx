@@ -14,7 +14,7 @@ function Hero() {
         <div>
           <StatusPill />
           <h1 id="hero-title">
-            Simple, dependable software <span className="accent">built for everyday use.</span>
+            Simple, Dependable Software <span className="accent">Built for Everyday Use</span>
           </h1>
           <p className="lead">{studio.description}</p>
           <div className="hero-actions">

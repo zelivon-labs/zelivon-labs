@@ -10,6 +10,7 @@ export const founder = {
     alt: "Asutosh Mishra, Founder of Zelivon Labs",
   },
   foundedDate: "4 Jan 2026",
+  birthplace: "Aska, Ganjam, Odisha",
   education: {
     degree: "B.Tech, Computer Science & Engineering (AI & ML)",
     institution: "NIST, Berhampur",

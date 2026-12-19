@@ -1,7 +1,6 @@
 import { Link, useParams } from "react-router";
-import { ArrowLeft, ArrowRight, CalendarDays, Clock, Tag } from "lucide-react";
-import { Markdown, readingMinutes } from "../lib/markdown.jsx";
-import { formatDate } from "../lib/format.js";
+import { ArrowLeft, ArrowRight, Tag } from "lucide-react";
+import { Markdown } from "../lib/markdown.jsx";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import { getPost, sortedPosts } from "../content/journal.js";
 import { getProject } from "../content/projects.js";
@@ -35,15 +34,7 @@ export default function JournalPost() {
           <div className="article-meta">
             <span style={{ color: "var(--teal)" }}>
               <Tag size={13} aria-hidden="true" />
-              {post.category}
-            </span>
-            <span>
-              <CalendarDays size={13} aria-hidden="true" />
-              <time dateTime={post.date}>{formatDate(post.date, { year: "numeric", month: "long", day: "numeric" })}</time>
-            </span>
-            <span>
-              <Clock size={13} aria-hidden="true" />
-              {readingMinutes(post.body)} min read
+              {project ? project.name : post.category}
             </span>
           </div>
           <h1>{post.title}</h1>

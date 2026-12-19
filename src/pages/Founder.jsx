@@ -112,8 +112,8 @@ export default function Founder() {
                   <dd>{education.institution}</dd>
                 </div>
                 <div>
-                  <dt>Place</dt>
-                  <dd>{education.location}</dd>
+                  <dt>Birthplace</dt>
+                  <dd>{founder.birthplace || education.location}</dd>
                 </div>
               </dl>
               <div className="narrative">
