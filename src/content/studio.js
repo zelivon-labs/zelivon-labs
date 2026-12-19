@@ -5,7 +5,7 @@ export const studio = {
   name: "Zelivon Labs",
   tagline: "Independent AI & Edge Systems Engineering Studio",
   thesis:
-    "Safety boundaries and privacy-first architecture come before generative AI.",
+    "Safety boundaries, privacy rules, and lightweight performance come first, before we add generative AI features.",
   description:
     "Zelivon Labs is an independent product and research studio in Odisha, India, building simple, lightweight software for everyday phones, slow mobile networks, and free public access.",
   companyStory: [
@@ -42,21 +42,21 @@ export const studio = {
   pillars: [
     {
       icon: "KeyRound",
-      title: "Server-Side Isolation",
+      title: "Server-Side Protection",
       body:
-        "Sensitive configuration and access credentials remain strictly on the server. Public client bundles never expose private credentials or internal service paths.",
+        "Sensitive settings, private keys, and access checks stay strictly on the server. Public browser code never holds secret credentials or internal service paths.",
     },
     {
       icon: "ShieldCheck",
-      title: "Deterministic Safety First",
+      title: "Safety Comes First",
       body:
-        "Rule-based safety checks, content boundaries and sandboxed evaluators run before any generative system is invoked. Deterministic rules lead; generation assists.",
+        "Fixed safety rules, content boundaries, and verified reference checks run before any AI-generated response is used. Clear rules lead; generation assists.",
     },
     {
       icon: "RadioTower",
-      title: "Lightweight & Low-Bandwidth Design",
+      title: "Built for Everyday Devices",
       body:
-        "Built for everyday phones, slow mobile connections and modest memory budgets, using device-side image resizing, local storage and offline-capable guides.",
+        "Software is designed for regular smartphones, slow mobile connections, and modest memory limits, using device-side image resizing, compact storage, and offline guides.",
     },
   ],
 

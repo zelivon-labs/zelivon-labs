@@ -25,7 +25,7 @@ export const projects = [
     },
     repo: "zelivon-labs/SWASTH-AI-",
     metrics: [
-      { value: "0 ms", label: "Deterministic emergency circuit breaker" },
+      { value: "0 ms", label: "Emergency rule check before AI runs" },
       { value: "607", label: "Verified public health reference topics" },
       { value: "249", label: "Odisha govt facilities across 30 districts" },
       { value: "141", label: "Passing automated quality tests" },

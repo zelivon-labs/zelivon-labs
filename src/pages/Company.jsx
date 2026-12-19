@@ -42,9 +42,9 @@ export default function Company() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow section-index">Our Projects</span>
-            <h2 id="structure-title">One parent lab, three focused products.</h2>
+            <h2 id="structure-title">One independent studio, three focused products.</h2>
             <p className="lead">
-              Each project solves a separate everyday problem under the Zelivon Labs banner, with its own codebase and live deployment.
+              Each product is developed as a separate project under Zelivon Labs, with its own purpose, codebase, and live deployment.
             </p>
           </div>
           <div className="explore-grid">

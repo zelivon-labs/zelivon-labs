@@ -20,7 +20,7 @@ export default function Journal() {
           <span className="eyebrow section-index">Engineering Journal</span>
           <h1>Lab notes from Zelivon Labs</h1>
           <p className="lead">
-            Build logs and architecture write-ups for each division. Every figure here comes from the public repositories.
+            Plain-English engineering notes on how we design, protect, and speed up our software. Every figure here comes directly from our public repositories.
           </p>
         </header>
         {categories.length > 2 && (

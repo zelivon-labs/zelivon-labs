@@ -4,109 +4,143 @@
 export const posts = [
   {
     slug: "swasth-ai-safety-before-generation",
-    title: "Swasth AI: Emergency Checks Run Before Any Model",
+    title: "Why Swasth AI Runs Safety Rules Before Calling an AI Model",
     date: "2026-12-13",
     category: "Architecture",
     project: "swasth-ai",
     summary:
-      "How Swasth AI orders its triage flow so deterministic rules, not a language model, surface 108 or 112 emergency help immediately.",
+      "In a public health guidance app, a language model should never delay emergency instructions. Here is how Swasth AI checks fixed safety rules in 0 ms first.",
     body: `
-Swasth AI is a trilingual (English, Odia and Hindi) voice and multimodal early guidance progressive web app. Its most important design decision is about order: what runs first when a message arrives.
+Swasth AI is a trilingual (English, Odia, and Hindi) public health and early guidance progressive web app built for everyday phones and slow mobile networks.
 
-## The safety check comes first
+Its most important design rule is not about AI at all. It is about order: what happens first the moment a user sends a message.
 
-Every input passes through a deterministic emergency rule check before any generative step runs. It is plain rule matching with no AI round trip, so it adds 0 ms of model latency. When an emergency or crisis pattern is detected, the app skips generative chat and surfaces **108, 112 and 14416 helpline guidance** directly.
+## Why safety checks cannot wait for AI
 
-The reasoning is simple. A generative system can be slow or uncertain. None of those failure modes belong on the emergency path, so the emergency path does not depend on one.
+When someone uses a health app during an urgent moment, waiting for a language model is the wrong trade-off. A generative model can take several seconds to respond over weak mobile data, and its output can vary depending on how a sentence is phrased.
 
-## Guardrails around guidance
+During chest pain, heavy bleeding, poisoning, a snakebite, or an emotional crisis, a user does not need a paragraph of generated text. They need clear helpline numbers immediately.
 
-Non-emergency questions continue through a guarded flow:
+## How the 0 ms rule check works
 
-- Grounded search across a curated library of **607 verified public health topics**
-- Explicit refusal for tablet dosages, drug prescriptions or formal diagnoses
-- **Anti-steroid dermatology guardrails** warning against unprescribed steroid or antibiotic creams
+Every message in Swasth AI passes through a deterministic rule check before any AI step runs. Here, **deterministic** means fixed, predictable pattern matching: the same input always produces the same safety action with no AI round trip and 0 ms of model delay.
 
-All server-side configuration stays strictly off the client browser.
+For example, if a message describes severe emergency warning signs or self-harm risk, Swasth AI skips generative chat completely and shows verified helpline instructions (**108** ambulance, **112** emergency response, and **14416** mental health support) right away.
 
-## Built for weak networks
+## Keeping non-emergency guidance grounded
 
-Most of the bandwidth optimization happens directly on the user's device:
+Questions that are not emergencies continue through a guarded flow designed to prevent unsafe advice:
 
-1. Photos are downscaled with canvas on the client, from up to **12 MB to under 350 KB**, before upload.
-2. **10 first-aid guides** stay available offline inside the saved web app.
-3. Registered users can generate a compact PDF triage slip **under 50 KB** on the device.
+- **Curated health references:** Swasth AI searches a library of **607 verified public health topics** first so replies stay anchored to established guidance instead of open-ended guessing.
+- **No prescriptions or diagnoses:** Requests for tablet names, drug dosages, or medical diagnoses are refused politely and redirected to a qualified doctor or health worker.
+- **Anti-steroid skin warnings:** When users ask about rashes or infections, the system warns against applying unprescribed steroid or antibiotic creams that can make skin infections worse.
 
-Voice input, hands-free call mode and full-response audio playback let citizens listen comfortably in English, Odia or Hindi.
+All server configuration and API credentials stay strictly on the server and are never exposed in browser code.
 
-## Testing
+## Saving mobile data on the user's phone
 
-The repository includes **141 passing automated tests** covering safety triggers, language routing, offline guides, PDF generation and UI flows.
+Most bandwidth optimization happens directly on the device before anything travels over the network:
 
-> Swasth AI provides informational early guidance only. It is not a medical diagnosis or a substitute for a qualified doctor. In an emergency, call 108 or 112.
+1. Uploaded skin or prescription photos up to **12 MB** are resized on the phone using HTML canvas to **under 350 KB**.
+2. **10 essential first-aid guides** are stored locally so users can open them even without an active internet connection.
+3. Registered users can create a compact PDF triage summary **under 50 KB** right on their phone.
+
+Voice input, hands-free voice mode, and audio playback let users listen comfortably in English, Odia, or Hindi without needing to read long walls of text on small screens.
+
+## Testing the safety boundaries
+
+The Swasth AI codebase includes **141 automated tests** that verify emergency triggers, language switching, offline first-aid guides, PDF creation, and screen flows before updates ship.
+
+> Swasth AI offers general informational guidance only. It is not a medical diagnosis and cannot replace a qualified doctor. In an emergency, call 108 or 112 immediately.
 
 Source: [github.com/zelivon-labs/SWASTH-AI-](https://github.com/zelivon-labs/SWASTH-AI-)
 `,
   },
   {
     slug: "teamspace-zero-trust-collaboration",
-    title: "TeamSpace: Enforcing Permissions Inside the Database",
+    title: "How TeamSpace Controls Access to Private Data",
     date: "2026-12-13",
     category: "Security",
     project: "teamspace",
     summary:
-      "TeamSpace treats every client as untrusted. Permissions live inside database row-level security, files sit behind 300-second signed links, and workflows run on the server.",
+      "Hiding a button in the browser does not protect team data. Here is how TeamSpace enforces permissions inside the database and protects files with short-lived links.",
     body: `
-TeamSpace is a unified collaboration workspace: chat, announcements, a private drive, tasks and attendance, on web and Android. The guiding rule is that the client is never trusted to enforce permissions on its own.
+TeamSpace is a calm workspace for small student and engineering teams, bringing chat, announcements, private files, tasks, and attendance into one web and Android app.
 
-## Permissions inside the database
+From the start, we built TeamSpace around one security rule: **never trust the browser or mobile client alone to enforce permissions.**
 
-The backend enforces **column-hardened Row Level Security**. Policies decide which rows and columns each member can reach. If an unauthorized request arrives, the database rejects it directly.
+## Why browser-only checks fail
 
-The same principle applies to team workflows:
+In many simple apps, permissions are only checked in the user interface—for instance, hiding an admin tab when a regular member signs in. The problem is that anyone can inspect network requests or send requests directly to the backend, bypassing UI rules completely.
 
-- Tasks follow a **6-state lifecycle enforced on the server**, so states cannot be skipped.
-- Formal announcements support **mandatory acknowledgement** with leader audit timestamps.
-- **Attendance audits are restricted to team leaders.**
+If the backend and database do not verify every action themselves, private messages or team files remain exposed.
 
-## Private files, short-lived links
+## Checking permissions inside the database
 
-Uploaded files go to a private storage bucket with no public URLs. Access is granted only to active team members through **signed URLs that expire after 300 seconds**, alongside safe in-app previews for images, video, audio, code and PDFs.
+TeamSpace enforces **column-hardened Row Level Security (RLS)** inside the database itself.
 
-## Server-side isolation
+In plain terms, **Row Level Security** means the database checks who is making a request on every single row and column before returning or updating data. Even if someone crafts a custom request outside the app, the database blocks unauthorized reads and writes directly.
 
-Work-assistant features route through an authenticated server endpoint so zero private credentials are ever exposed in the client bundle.
+The same server-side discipline protects daily team workflows:
+
+- **Task states cannot be skipped:** Tasks follow a **6-state lifecycle enforced on the server**, so statuses move in valid steps rather than arbitrary updates.
+- **Tracked announcements:** Important notices support **mandatory acknowledgement** with leader audit timestamps showing who read them.
+- **Restricted attendance logs:** Attendance audit controls are limited to verified team leaders at the database policy level.
+
+## Protecting private files with 300-second links
+
+Team files are uploaded to a private storage bucket that has no permanent public URLs. Guessing a filename or copying an old address will not open a file.
+
+Whenever an active team member opens a document, photo, video, audio clip, code file, or PDF, the server checks membership and generates a temporary **signed URL**—a cryptographic link valid for only **300 seconds**. Once that timer expires, the link stops working automatically.
+
+## Keeping credentials off the client
+
+Assistant features and sensitive integrations route through authenticated server endpoints, ensuring zero private keys or internal credentials are bundled into the public web app.
 
 Source: [github.com/zelivon-labs/Team-Space](https://github.com/zelivon-labs/Team-Space)
 `,
   },
   {
     slug: "tiny-brain-deterministic-first",
-    title: "Tiny Brain: Exact Tools First, Compact Neural Model Last",
+    title: "How Tiny Brain Combines a Small AI Model with Useful Tools",
     date: "2026-12-13",
     category: "Research",
     project: "tiny-brain",
     summary:
-      "Tiny Brain pairs a custom 6.05M-parameter neural model trained from scratch with verified retrieval and sandboxed math tools, checking deterministic layers first.",
+      "A compact language model should not have to guess math or memorize thousands of facts. Here is how Tiny Brain checks exact tools first and runs cleanly within ~352.7 MB of RAM.",
     body: `
-Tiny Brain is a deterministic-first hybrid assistant built for everyday clarity at zero cost. It includes a compact custom neural model, but most of the system exists so exact questions never need to be guessed.
+Tiny Brain is a free, lightweight assistant built for students, developers, and everyday users who need clear answers on ordinary devices without paid subscriptions.
 
-## The compact neural foundation
+Most modern AI assistants rely on massive cloud models for every question, whether the user asks for ` + "`245 * 18`" + ` or a complex essay. Tiny Brain takes the opposite approach: **use exact, reliable tools first, and keep the neural model small.**
 
-The offline neural model is a **custom 6.05M-parameter language model trained from scratch**:
+## Why a small model needs backup tools
 
-- **6,053,760 parameters** (~6.05M)
-- **128-character context** window and printable ASCII vocabulary
-- Validation loss of **1.8195**
+A compact language model trained from scratch does not have enough capacity to memorize huge encyclopedias or do exact multi-step calculus reliably on its own. Asking a tiny model to guess facts leads to confident mistakes.
 
-Keeping the model compact allows the entire backend engine, weights and knowledge library to stay within roughly **352.7 MB** of steady RAM.
+By checking verified knowledge and deterministic solvers before falling back to generation, Tiny Brain stays honest on exact questions while keeping hardware usage tiny.
 
-## Deterministic layers
+## Inside the compact neural model
 
-- **Curated knowledge base:** 21,429 verified Q&A entries across 121 topic collections, searched with local inverted-index matching and typo repair.
-- **Exact math and symbols:** a sandboxed solver handles arithmetic, equations, units, derivatives, integrals and limits without guessing.
-- **Coding & theory:** 84 structured coding guides across 10 languages, 48 explainers and one-tap Simple Mode analogies.
-- **Live public updates:** real-time routing across open public news, weather, currency, software releases and research feeds, plus strict address checks on user-shared links.
+Tiny Brain includes a custom offline language model trained from scratch with modest size targets:
+
+- **6,053,760 parameters (~6.05M):** Parameters are the learned numeric weights inside a neural network—tiny compared to billion-parameter cloud models.
+- **128-character context window:** Designed for short, focused text inputs using a clean printable ASCII character vocabulary.
+- **Validation loss of 1.8195:** Validation loss measures how accurately the model predicts unseen text during training checks, giving an honest baseline rather than inflated claims.
+
+Keeping the model lightweight allows the backend engine, weights, and local knowledge base to run within roughly **352.7 MB** of steady RAM.
+
+## Checking exact layers before generating
+
+When a query arrives, Tiny Brain routes it through specialized deterministic layers first:
+
+1. **Verified Q&A retrieval:** Searches **21,429 verified Q&A entries** across **121 topic collections** using a local **inverted index** (much like the index at the back of a textbook, mapping words directly to matching entries) along with typo repair.
+2. **Sandboxed math solver:** Evaluates arithmetic, algebraic equations, unit conversions, derivatives, integrals, and limits deterministically instead of guessing digits.
+3. **Structured study & coding help:** Serves **84 coding guides across 10 languages**, **48 conceptual explainers**, and a **Simple Mode** option for plain analogies.
+4. **Live public feeds:** Fetches current updates from open public news, weather, currency, software release, and research feeds, while checking user-shared URLs to block unsafe internal network addresses.
+
+## Practical trade-offs
+
+Because the neural layer uses only ~6.05M parameters and a 128-character window, Tiny Brain is not designed for open-ended creative writing or long multi-document essays. Its strength is fast, zero-cost help on factual questions, math, study concepts, and everyday coding.
 
 Live web app: [tiny-brain.working-ai.workers.dev](https://tiny-brain.working-ai.workers.dev)
 
