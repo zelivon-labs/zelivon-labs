@@ -3,7 +3,7 @@
 
 export const studio = {
   name: "Zelivon Labs",
-  tagline: "Independent AI & Edge Systems Engineering Studio",
+  tagline: "AI Studio for Independent Software Development",
   thesis:
     "Safety boundaries, privacy rules, and lightweight performance come first, before we add generative AI features.",
   description:

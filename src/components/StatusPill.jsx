@@ -27,7 +27,6 @@ export default function StatusPill() {
 
   return (
     <div className="status-pill" role="status" aria-live="polite">
-      <span className={`pulse ${tone}`} aria-hidden="true" />
       <strong>{label}</strong>
       {meta && (
         <>
