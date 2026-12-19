@@ -2,7 +2,7 @@
   "name": "zelivon-labs",
   "private": true,
   "version": "1.0.0",
-  "description": "Zelivon Labs official website, engineering journal and owner control view",
+  "description": "Zelivon Labs official website and engineering journal",
   "type": "module",
   "scripts": {
     "dev": "vite",
