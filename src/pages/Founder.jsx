@@ -73,9 +73,9 @@ export default function Founder() {
           <span className="eyebrow" style={{ display: "block", marginTop: 18 }}>
             About Me & Contact
           </span>
-          <h1>{founder.headline || "Building useful software from my college desk."}</h1>
+          <h1>{founder.headline || "Building dependable software at Zelivon Labs."}</h1>
           <p className="lead">
-            Who I am, why I started Zelivon Labs, and how you can reach me.
+            Founder profile, background at Zelivon Labs, and direct contact details.
           </p>
         </div>
       </div>
@@ -123,7 +123,7 @@ export default function Founder() {
               </div>
               {founder.focus?.length > 0 && (
                 <div>
-                  <p className="mini-head">What I work on</p>
+                  <p className="mini-head">Studio Focus Areas</p>
                   <div className="chips">
                     {founder.focus.map((f) => (
                       <span className="chip" key={f}>
@@ -177,7 +177,7 @@ export default function Founder() {
               <div className="explore-grid">
                 {founder.principles.map((item) => (
                   <article className="card explore-card" key={item.title}>
-                    <span className="eyebrow">How I Build</span>
+                    <span className="eyebrow">How We Build</span>
                     <h3>{item.title}</h3>
                     <p>{item.detail}</p>
                   </article>

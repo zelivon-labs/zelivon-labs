@@ -1,9 +1,9 @@
-// About Me. Edit freely: every field here renders on the Founder page (/founder).
+// Founder profile and studio background. Edit freely: every field here renders on /founder.
 
 export const founder = {
   name: "Asutosh Mishra",
-  role: "Founder & Builder, Zelivon Labs",
-  headline: "Building useful software from my college desk.",
+  role: "Founder, Zelivon Labs",
+  headline: "Building dependable software at Zelivon Labs.",
   photo: {
     webp: "/founder/asutosh-mishra.webp",
     jpg: "/founder/asutosh-mishra.jpg",
@@ -16,34 +16,34 @@ export const founder = {
     location: "Odisha, India",
   },
   narrative: [
-    "Hi, I am Asutosh Mishra. I am studying B.Tech in Computer Science and Engineering (AI & ML) at NIST, Berhampur, Odisha, and I started Zelivon Labs on 4 Jan 2026 on my own.",
-    "I do not have outside investors, a large team, or an office yet. When I started, I just had curiosity and a simple habit: whenever I saw an everyday problem around me, I tried to build something useful for it.",
-    "That is how these three projects came to life. Families in rural Odisha needed simple health guidance in Odia and Hindi, not only English. Small student teams needed one calm place for chats, tasks, and files instead of jumping across five apps. Learners needed free study and coding help without monthly fees.",
-    "I build everything step by step with AI tools as my coding partner, checking the logic, safety rules, privacy, and tests carefully myself. Every project under Zelivon Labs is open on GitHub so anyone can check the real work directly.",
-    "I am still learning every day alongside my college studies. My goal is simple: keep building honest, lightweight software that works well on ordinary phones and grows steadily into a real company over time.",
+    "I am Asutosh Mishra, Founder of Zelivon Labs. Alongside pursuing my B.Tech in Computer Science and Engineering (AI & ML) at NIST, Berhampur, Odisha, I founded Zelivon Labs on 4 Jan 2026 to build practical, dependable technology products.",
+    "Zelivon Labs focuses on solving everyday technology gaps through disciplined engineering, clear system architecture, and accessible design rather than marketing hype.",
+    "Each product at Zelivon Labs grew out of a specific real-world need. Communities in rural Odisha needed reliable public health guidance in Odia, Hindi, and English rather than English-only web pages. Student and engineering groups needed one focused workspace for chat, tasks, and private files instead of juggling multiple apps. Learners needed fast study, math, and coding assistance without subscription paywalls.",
+    "Every product division under Zelivon Labs is engineered step by step with strict attention to system logic, safety boundaries, data privacy, and automated testing, and is published openly on GitHub so anyone can verify the architecture directly.",
+    "Our long-term commitment at Zelivon Labs is straightforward: continue building honest, lightweight software products that work smoothly on everyday devices and scale sustainably over time.",
   ],
   principles: [
     {
       title: "Real Work Over Big Claims",
       detail:
-        "Working live apps, clear code, and honest testing matter more to me than loud promises or fancy buzzwords.",
+        "Working live applications, clean architecture, and verified automated tests matter more to Zelivon Labs than loud promises or marketing buzzwords.",
     },
     {
-      title: "Made for Normal Phones",
+      title: "Built for Everyday Devices",
       detail:
-        "If an app runs smoothly on an everyday phone with slow mobile data, it will work well for everyone else too.",
+        "When an application runs smoothly on an ordinary smartphone over slow mobile data, it delivers reliable speed and accessibility for everyone.",
     },
     {
-      title: "One Careful Step at a Time",
+      title: "Structured Growth by Division",
       detail:
-        "Each project is kept simple and clean under Zelivon Labs so it can grow steadily from college into the future.",
+        "Every software product operates as a clean, independent division under Zelivon Labs so it can be maintained, improved, and scaled reliably over time.",
     },
   ],
   focus: [
-    "Fast websites for slow networks",
-    "Simple, private data rules",
-    "Safety checks before AI replies",
-    "Small, free AI tools",
-    "Multilingual and offline mobile apps",
+    "Fast web apps for slow mobile networks",
+    "Database-enforced privacy & access rules",
+    "Deterministic safety checks before AI replies",
+    "Compact, zero-cost AI systems",
+    "Multilingual and offline-capable mobile tools",
   ],
 };

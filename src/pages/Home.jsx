@@ -76,16 +76,16 @@ function ExploreStudio() {
       icon: BookOpen,
       eyebrow: "Journal",
       title: "Engineering Notes",
-      body: "Plain-language notes on how we handled safety checks, database permissions, and lightweight speed across our apps.",
+      body: "Detailed technical notes explaining how Zelivon Labs handles safety boundaries, database permissions, and lightweight speed across its products.",
       cta: "Read the notes",
     },
     {
       to: "/founder",
       icon: UserRound,
       eyebrow: "Founder",
-      title: "About Me & Contact",
-      body: "Meet Asutosh Mishra, read the story behind Zelivon Labs, and reach support directly through Gmail or GitHub.",
-      cta: "Meet the founder",
+      title: "Founder & Contact",
+      body: "Meet Asutosh Mishra, Founder of Zelivon Labs, learn about the studio's background, and reach support directly through Gmail or GitHub.",
+      cta: "View founder details",
     },
   ];
 

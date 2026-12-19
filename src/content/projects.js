@@ -69,7 +69,7 @@ export const projects = [
         {
           title: "Speak Only From Verified Health References",
           detail:
-            "A curated library of 607 verified public health topics drawn from established national and international health advisories is searched first, grounding plain-language answers strictly in matching topics.",
+            "A curated library of 607 verified public health topics drawn from established national and international health advisories is searched first, grounding clear, accessible answers strictly in matching topics.",
         },
         {
           title: "Know When to Stop Talking",
@@ -97,7 +97,7 @@ export const projects = [
       {
         title: "Prescription & Lab Report Explainer",
         detail:
-          "Photograph handwritten prescriptions or lab reports to get a plain-language breakdown of tests and sections in English, Odia or Hindi, with an explicit reminder never to alter prescribed medicines without a doctor.",
+          "Photograph handwritten prescriptions or lab reports to get a clear, structured breakdown of tests and sections in English, Odia or Hindi, with an explicit reminder never to alter prescribed medicines without a doctor.",
       },
       {
         title: "10 Built-In Offline Emergency Guides",

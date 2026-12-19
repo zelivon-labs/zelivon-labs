@@ -95,8 +95,8 @@ export default function Company() {
           <div className="card story-card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 18, flexWrap: "wrap" }}>
             <div>
               <span className="eyebrow">Next</span>
-              <h3 style={{ marginTop: 6, fontSize: 22 }}>Meet the person behind Zelivon Labs</h3>
-              <p style={{ color: "var(--muted)", marginTop: 4 }}>Read my story and find the best way to reach me.</p>
+              <h3 style={{ marginTop: 6, fontSize: 22 }}>Founder & Direct Contact</h3>
+              <p style={{ color: "var(--muted)", marginTop: 4 }}>View founder background at Zelivon Labs and reach our support channels.</p>
             </div>
             <div className="hero-actions">
               <Link to="/founder" className="btn btn-primary">

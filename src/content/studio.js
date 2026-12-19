@@ -10,7 +10,7 @@ export const studio = {
     "Zelivon Labs is an independent product and research studio in Odisha, India, building simple, lightweight software for everyday phones, slow mobile networks, and free public access.",
   companyStory: [
     "Zelivon Labs works as a parent studio over three focused software divisions: Swasth AI for multilingual public health guidance, TeamSpace for calm team collaboration, and Tiny Brain for free, lightweight AI assistance.",
-    "Started independently with no outside funding, our goal is simple: build reliable tools around real constraints like ordinary phones, weak mobile data, strict privacy rules, and free access for users.",
+    "Operating as an independent technology studio, Zelivon Labs focuses on building dependable tools around real constraints such as everyday smartphones, slow mobile data, strict privacy rules, and open public access.",
   ],
   siteUrl: "https://zelivon-labs.pages.dev",
   copyrightYear: 2026,
