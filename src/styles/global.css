@@ -51,7 +51,7 @@ html {
 
 body {
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -912,31 +912,13 @@ p {
   gap: 6px;
 }
 
-@media (max-width: 1059px) and (min-width: 641px) {
-  .divisions-grid,
-  .explore-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .divisions-grid > :last-child:nth-child(odd),
-  .explore-grid > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 640px) {
-  .divisions-grid,
-  .explore-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* ---------- Pillars ---------- */
 
 .pillars {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 .pillar {
@@ -985,6 +967,7 @@ p {
 .filter-tabs {
   display: inline-flex;
   flex-wrap: wrap;
+  max-width: 100%;
   gap: 4px;
   padding: 4px;
   border: 1px solid var(--line);
@@ -1757,7 +1740,7 @@ p {
 
 .metrics-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -1767,7 +1750,27 @@ p {
 .metrics-strip div {
   padding: 22px 24px;
   border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   margin-right: -1px;
+  margin-bottom: -1px;
+}
+
+@media (max-width: 720px) {
+  .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 440px) {
+  .metrics-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metrics-strip div {
+    border-right: 0;
+    margin-right: 0;
+    padding: 18px 20px;
+  }
 }
 
 .metrics-strip strong {
@@ -2221,7 +2224,7 @@ p {
 
 .repo-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--bg);
@@ -2233,6 +2236,24 @@ p {
 
 .repo-stats div + div {
   border-left: 1px solid var(--line);
+}
+
+@media (max-width: 540px) {
+  .repo-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .repo-stats div {
+    border-left: 0;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-right: -1px;
+    margin-bottom: -1px;
+  }
+
+  .repo-stats div + div {
+    border-left: 0;
+  }
 }
 
 .repo-stats strong {
@@ -2819,7 +2840,7 @@ p {
 
 .capabilities-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 18px;
 }
 
@@ -2868,7 +2889,7 @@ p {
 
 .materials-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 14px;
 }
 
@@ -2945,8 +2966,8 @@ p {
 
 .explore-card {
   padding: 26px;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  display: flex;
+  flex-direction: column;
   height: 100%;
   gap: 12px;
   color: inherit;
@@ -2967,6 +2988,12 @@ p {
   gap: 12px;
 }
 
+.explore-top .eyebrow {
+  text-align: right;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
 .explore-card h3 {
   font-size: 19px;
   font-weight: 600;
@@ -2980,8 +3007,41 @@ p {
 }
 
 .explore-card .text-link {
-  margin-top: 4px;
+  margin-top: auto;
+  padding-top: 4px;
   font-size: 14px;
+}
+
+@media (max-width: 1059px) and (min-width: 641px) {
+  .divisions-grid,
+  .explore-grid,
+  .pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .divisions-grid > :last-child:nth-child(odd),
+  .explore-grid > :last-child:nth-child(odd),
+  .pillars > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .divisions-grid,
+  .explore-grid,
+  .pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .divisions-grid > *,
+  .explore-grid > *,
+  .pillars > * {
+    grid-column: auto;
+  }
+
+  .explore-card {
+    padding: 22px;
+  }
 }
 
 
