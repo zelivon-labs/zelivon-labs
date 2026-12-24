@@ -1,0 +1,33 @@
+# Zelivon Labs
+
+> Zelivon Labs is an independent AI Studio for Independent Software Development based in Odisha, India, founded on 4 Jan 2026 by Asutosh Mishra (B.Tech CSE AI & ML, NIST Berhampur). Every product follows one core engineering principle: deterministic safety checks, server-side privacy isolation, and lightweight performance come before generative AI features.
+
+- Official Website: https://zelivon-labs.pages.dev/
+- GitHub Organization: https://github.com/zelivon-labs
+- Founder: Asutosh Mishra (https://github.com/AsutoshMishra-Engineer)
+- Contact Email: zelivonlabs@gmail.com
+
+## Company & Founder Pages
+
+- [Home](https://zelivon-labs.pages.dev/): Studio overview, live app health status, three product divisions, and studio directory.
+- [Company & Focus](https://zelivon-labs.pages.dev/company): Studio background, three product divisions, and engineering pillars (Server-Side Protection, Safety Comes First, Built for Everyday Devices).
+- [Founder & Contact](https://zelivon-labs.pages.dev/founder): About Asutosh Mishra (from Aska, Ganjam, Odisha; studying at NIST, Berhampur) and official studio contact details.
+
+## Product Divisions
+
+- [Swasth AI](https://zelivon-labs.pages.dev/projects/swasth-ai): Trilingual (English, Odia, Hindi) public health and early guidance progressive web app built for everyday phones and slow mobile networks. Live at https://swasth-ai.pages.dev | Source: https://github.com/zelivon-labs/SWASTH-AI-. Features a 0 ms deterministic emergency safety check (108, 112, 14416), 607 verified health reference topics, 254 government healthcare entries across 30 Odisha districts and national apex references, on-device HTML5 Canvas resizing (max 850px/1024px at 0.78 JPEG quality), 10 offline emergency first-aid guides, and 141 passing automated tests. Completed milestone in stable paused state.
+- [TeamSpace](https://zelivon-labs.pages.dev/projects/teamspace): Calm, invite-only collaboration workspace combining chat, mandatory-acknowledgement announcements, 6-state server-enforced tasks, private drive with 300-second signed URLs, attendance tracking, and native Android companion APK (v1.0.2 / v1.0.2-android) backed by column-hardened Row Level Security. Live at https://teamspace204.working-ai.workers.dev | Source: https://github.com/zelivon-labs/Team-Space.
+- [Tiny Brain](https://zelivon-labs.pages.dev/projects/tiny-brain): Compact, zero-cost AI assistant combining a custom 6.05M-parameter (6,053,760 parameters, validation loss 1.8195) neural model trained from scratch, 21,429 verified Q&A entries across 121 collections, sandboxed symbolic math, 84 coding guides across 10 languages, 48 explainers, zero-key live public feed routing, smart edge model tiering with zero-LLM deterministic Markdown fallback, Stop Generating (Esc), Scroll-to-Bottom, Study Print CSS, and ~352.7 MB steady RAM footprint. Live at https://tiny-brain.working-ai.workers.dev | Source: https://github.com/zelivon-labs/Tiny-Brain.
+
+## Engineering Journal
+
+- [Engineering Journal](https://zelivon-labs.pages.dev/journal): Technical notes explaining how Zelivon Labs designs, secures, and optimizes its software products.
+- [Why Swasth AI Runs Safety Rules Before Calling an AI Model](https://zelivon-labs.pages.dev/journal/swasth-ai-safety-before-generation): How 0 ms deterministic safety checks, 607 grounded health topics, anti-steroid dermatology guardrails, and on-device HTML5 Canvas resizing work in Swasth AI.
+- [How TeamSpace Controls Access to Private Data](https://zelivon-labs.pages.dev/journal/teamspace-zero-trust-collaboration): How TeamSpace enforces database Row Level Security, 6-state server task lifecycles, and 300-second signed URLs.
+- [How Tiny Brain Combines a Small AI Model with Useful Tools](https://zelivon-labs.pages.dev/journal/tiny-brain-deterministic-first): How Tiny Brain pairs deterministic math, verified Q&A retrieval, zero-key live routing, smart tiering, deterministic fallback, and a compact custom neural model.
+
+## Sitemap & Health API
+
+- [XML Sitemap](https://zelivon-labs.pages.dev/sitemap.xml): Canonical list of all public pages.
+- [Robots Policy](https://zelivon-labs.pages.dev/robots.txt): Crawler access rules.
+- [Live Health Endpoint](https://zelivon-labs.pages.dev/api/health): JSON status probe for live division deployments.
