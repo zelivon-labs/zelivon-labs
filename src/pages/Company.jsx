@@ -51,7 +51,7 @@ export default function Company() {
             {projects.map((p) => (
               <Link key={p.id} to={`/projects/${p.id}`} className="card explore-card">
                 <div className="explore-top">
-                  <ProjectLogo project={p} size={46} />
+                  <ProjectLogo project={p} size={46} decorative />
                   <span className="eyebrow">{p.division}</span>
                 </div>
                 <h3>{p.name}</h3>
@@ -100,7 +100,7 @@ export default function Company() {
             </div>
             <div className="hero-actions">
               <Link to="/founder" className="btn btn-primary">
-                About Me
+                Founder & Contact
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link to="/journal" className="btn btn-secondary">

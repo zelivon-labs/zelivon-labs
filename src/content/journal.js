@@ -33,7 +33,7 @@ Messages that pass the emergency check move into a strictly guarded guidance pip
 
 - **Curated health references:** Swasth AI searches a structured library of **607 verified public health topics** drawn from established advisories, anchoring answers directly to matching reference material instead of open-ended guessing.
 - **No prescriptions or diagnoses:** Any request for tablet names, specific drug dosages, or formal diagnoses is respectfully declined and directed to a qualified doctor or community health worker.
-- **Anti-steroid dermatology guardrails:** When users ask about skin rashes, itching, or minor wounds, the system warns explicitly against buying unprescribed steroid or antibiotic creams that can worsen skin infections.
+- **Anti-steroid dermatology guardrails:** Inside the **Visual Skin & External Care Scanner**, the system warns explicitly against applying unprescribed steroid or antibiotic creams that can worsen skin infections, while text consultation enforces the 0 ms deterministic emergency bypass and dosage or diagnosis refusal.
 
 All server configuration and sensitive credentials stay strictly on the server and are never bundled into the browser application.
 
@@ -41,8 +41,8 @@ All server configuration and sensitive credentials stay strictly on the server a
 
 Rather than assuming fast broadband, Zelivon Labs designed Swasth AI to cut data consumption on the user's phone before requests leave the device:
 
-1. Uploaded skin or prescription images up to **12 MB** are resized on the client via HTML canvas to **under 350 KB** prior to upload.
-2. **10 essential first-aid guides** stay cached inside the saved web app so users can view them offline with zero connectivity.
+1. Images are resized on-device via **HTML5 Canvas** (max **850px** for external and skin photos, **1024px** for prescriptions and lab reports, at **0.78 JPEG quality**) before upload.
+2. **10 essential first-aid guides** (Snakebite, Diarrhea & ORS, Heatstroke, Pregnancy danger signs, Chest pain, Burns, Dog bite, Choking, Pediatric fever/febrile seizures, and Drowning) stay cached inside the saved web app so users can view them offline with zero connectivity.
 3. Registered users can generate a compact PDF triage summary **under 50 KB** directly on their device.
 
 Voice input, hands-free call mode, and full-response audio playback allow citizens to listen comfortably in English, Odia, or Hindi without typing on small phone keyboards.
@@ -52,6 +52,8 @@ Voice input, hands-free call mode, and full-response audio playback allow citize
 The repository includes **141 passing automated tests** verifying emergency triggers, language routing, offline guides, PDF generation, and interface workflows before updates ship.
 
 > Swasth AI provides informational early guidance only. It is not a medical diagnosis and cannot replace a qualified doctor. In an emergency, call 108 or 112 immediately.
+
+Live web app: [swasth-ai.pages.dev](https://swasth-ai.pages.dev)
 
 Source: [github.com/zelivon-labs/SWASTH-AI-](https://github.com/zelivon-labs/SWASTH-AI-)
 `,
@@ -136,7 +138,11 @@ Before the neural model generates text, Tiny Brain routes each prompt through fo
 1. **Verified Q&A retrieval:** Searches **21,429 verified Q&A entries** across **121 topic collections** using a local **inverted index** (similar to the index at the back of a textbook, mapping words directly to matching entries) paired with typo repair.
 2. **Sandboxed math solver:** Computes arithmetic, algebraic equations, unit conversions, derivatives, integrals, and limits deterministically without guessing digits.
 3. **Coding and study library:** Delivers **84 structured coding guides across 10 languages**, **48 conceptual explainers**, and a **Simple Mode** option that explains ideas using clear, everyday examples.
-4. **Live public updates:** Routes time-sensitive requests to open public news, weather, currency, software release, and research feeds, while validating user-shared URLs to block unsafe internal network addresses.
+4. **Zero-key live updates and deterministic fallback:** Routes time-sensitive requests across zero-key public feeds—news RSS, weather and air quality, live currency exchange rates, package releases, scientific papers, World Bank indicators, and safe public webpage reading. Smart edge tiering assigns fast live formatting and short lookups to lightweight inference while keeping complex reasoning, code generation, and requested Mermaid flowcharts on larger reasoning—backed by a **zero-LLM deterministic Markdown fallback** so structured live queries still return clean answers even if upstream models fail.
+
+## Built for focused study and exports
+
+The web interface pairs Topic Buckets with practical reading controls: **Stop Generating** (button or Esc), a **Scroll-to-Bottom** control for long answers, and dedicated **PDF / Study Print CSS** formatting alongside CSV, Excel, Markdown, and Word downloads.
 
 ## Clear capabilities and honest boundaries
 

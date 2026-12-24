@@ -10,7 +10,7 @@ import { githubUrl, studio } from "../content/studio.js";
 import { founder } from "../content/founder.js";
 
 export default function Founder() {
-  usePageMeta("About Me", {
+  usePageMeta("Founder & Contact", {
   description:
     "About Asutosh Mishra, CSE (AI & ML) student at NIST Berhampur and founder of Zelivon Labs.",
 });
@@ -71,7 +71,7 @@ export default function Founder() {
             Home
           </Link>
           <span className="eyebrow" style={{ display: "block", marginTop: 18 }}>
-            About Me & Contact
+            Founder & Studio Contact
           </span>
           <h1>{founder.headline || "Building dependable software at Zelivon Labs."}</h1>
           <p className="lead">

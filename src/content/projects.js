@@ -27,7 +27,7 @@ export const projects = [
     metrics: [
       { value: "0 ms", label: "Emergency rule check before AI runs" },
       { value: "607", label: "Verified public health reference topics" },
-      { value: "249", label: "Odisha govt facilities across 30 districts" },
+      { value: "254", label: "Govt healthcare entries across 30 Odisha districts & apex centers" },
       { value: "141", label: "Passing automated quality tests" },
     ],
     whyItMatters: [
@@ -104,14 +104,14 @@ export const projects = [
         detail:
           "Even when mobile data drops completely, the saved web app keeps 10 trilingual first-aid guides available locally on the device.",
         items: [
-          "Snakebites, CPR, severe bleeding, choking and heatstroke",
-          "Burns, poisoning, seizures, unconsciousness and maternal warning signs",
+          "Snakebite, Diarrhea & ORS, Heatstroke, Pregnancy danger signs, and Chest pain",
+          "Burns, Dog bite, Choking, Pediatric fever / febrile seizures, and Drowning",
         ],
       },
       {
         title: "Odisha Government Hospital Directory & 1-Tap SOS",
         detail:
-          "Searchable directory and map covering 249 government healthcare facilities across all 30 districts of Odisha, alongside 1-tap 108 calling and prefilled SMS or messaging SOS alerts with name, age and live GPS coordinates when permitted.",
+          "Searchable directory and map covering 254 government healthcare entries across all 30 districts of Odisha and national apex references, alongside 1-tap 108 calling and prefilled SMS or messaging SOS alerts with name, age and live GPS coordinates when permitted.",
       },
       {
         title: "Guest Mode & Printable Doctor Triage Slip",
@@ -170,8 +170,8 @@ export const projects = [
       { label: "Health library", value: "607 verified public health topics indexed for semantic retrieval" },
       { label: "Speech support", value: "Voice input, hands-free call mode and full-response audio playback" },
       { label: "Helplines & SOS", value: "0 ms deterministic rule trigger surfacing 108, 112, 14416 and GPS SOS" },
-      { label: "Hospital directory", value: "249 government healthcare facilities across 30 districts of Odisha" },
-      { label: "Image pipeline", value: "Device-side canvas downscaling, 12 MB to under 350 KB" },
+      { label: "Hospital directory", value: "254 government healthcare entries across 30 Odisha districts and national apex references" },
+      { label: "Image pipeline", value: "On-device HTML5 Canvas resize (max 850px external/skin, 1024px reports, 0.78 JPEG quality)" },
       { label: "Offline support", value: "10 built-in trilingual emergency first-aid guides" },
       { label: "Records", value: "Device-generated printable PDF Doctor Triage Slip, under 50 KB" },
       { label: "Test suite", value: "141 passing automated software tests" },
@@ -181,7 +181,7 @@ export const projects = [
         kind: "client",
         title: "Trilingual Input",
         detail:
-          "Voice, text or image in English, Odia or Hindi. Images are downscaled on the device from up to 12 MB to under 350 KB before upload.",
+          "Voice, text or image in English, Odia or Hindi. Images are resized on-device via HTML5 Canvas (max 850px for external/skin photos, 1024px for prescriptions/reports, at 0.78 JPEG quality) before upload.",
       },
       {
         kind: "safety",
@@ -248,7 +248,7 @@ export const projects = [
       { value: "6-state", label: "Server-enforced task lifecycle" },
       { value: "300 s", label: "Signed URL lifetime for private files" },
       { value: "0", label: "Client-exposed credentials" },
-      { value: "v1.0.1", label: "Native Android companion APK" },
+      { value: "v1.0.2", label: "Native Android companion APK" },
     ],
     whyItMatters: [
       "Most teams do not struggle because people lack effort; they struggle because daily work gets scattered across too many disconnected places. Messages sit in one chat app, files get lost inside long threads, tasks live in separate spreadsheets, and important announcements go unread because nobody knows who actually saw them.",
@@ -383,7 +383,7 @@ export const projects = [
       { label: "Database", value: "Relational database with column-hardened row-level security" },
       { label: "File storage", value: "Private team bucket, 300 s signed URLs + in-app preview" },
       { label: "Notifications", value: "Browser push + native Android background push delivery" },
-      { label: "Android app", value: "Native Android APK, v1.0.1-android" },
+      { label: "Android app", value: "Native Android APK, v1.0.2-android" },
       { label: "Tasks", value: "6-state server-enforced lifecycle" },
       { label: "Announcements", value: "Normal, Important and Mandatory Acknowledgement sign-off" },
       { label: "Attendance", value: "Leader-exclusive audits with contribution notes" },
@@ -394,7 +394,7 @@ export const projects = [
         kind: "client",
         title: "Web & Android Clients",
         detail:
-          "Responsive browser web application paired with a native Android APK (v1.0.1-android).",
+          "Responsive browser web application paired with a native Android APK (v1.0.2-android).",
       },
       {
         kind: "edge",
@@ -416,6 +416,7 @@ export const projects = [
       },
       {
         kind: "ai",
+        kindLabel: "Workflow",
         title: "Workflow Engine",
         detail:
           "6-state server-enforced task lifecycle, mandatory-signoff announcements and leader-exclusive attendance audits.",
@@ -499,14 +500,14 @@ export const projects = [
             "Arithmetic, equations, calculus and unit conversions run through a dedicated symbolic and expression solver, while core concepts retrieve directly from 21,429 verified Q&A entries before any generative fallback.",
         },
         {
-          title: "Open Public Updates Without Search Paywalls",
+          title: "Zero-Key Public Updates & Deterministic Fallback",
           detail:
-            "Time-sensitive queries fetch live data from trusted open public feeds (news, officeholders, weather, currency rates, package releases, scientific papers and global statistics) with strict safety checks on user-shared links.",
+            "Time-sensitive queries route directly to zero-key public feeds (news RSS, weather/AQI, live currency rates, package releases, scientific papers, World Bank indicators and safe public webpage reading), backed by a zero-LLM deterministic Markdown fallback if upstream models fail.",
         },
         {
-          title: "Calm Workspace Built for Reading & Export",
+          title: "Calm Workspace Built for Study & Print",
           detail:
-            "Features Light and Dark reading modes, Indian-aware spelling protection, 5 introductory chats leading into local Topic Buckets, CSV/Excel tables, code downloads and Markdown, PDF or Word exports.",
+            "Includes Light and Dark reading modes, Indian-aware spelling protection, Stop Generating (button + Esc), Scroll-to-Bottom controls, clean PDF/Study Print CSS, local Topic Buckets and CSV/Excel/Markdown/Word exports.",
         },
       ],
     },
@@ -532,14 +533,14 @@ export const projects = [
           "Structured programming guides across 10 languages (Python, JavaScript, TypeScript, Java, C++, C, Go, Rust, SQL and Bash), 48 theory explainers, causal 'why' walkthroughs and a one-tap Simple Mode for everyday analogies.",
       },
       {
-        title: "Real-Time Public Updates Without Paywalls",
+        title: "Zero-Key Live Routing & Smart Edge Tiering",
         detail:
-          "Checks live global and Indian news headlines, current officeholders, weather and air quality, currency rates, package releases, scientific papers and development indicators—plus safety-checked summaries of user-shared URLs.",
+          "Queries news RSS, weather and air quality, live currency exchange rates, package releases, scientific papers, World Bank indicators and safe public webpage summaries—routing lightweight lookups to fast tiering while reserving larger reasoning for complex code and requested Mermaid flowcharts, with a zero-LLM deterministic live fallback.",
       },
       {
-        title: "Topic Buckets, Smart Autocorrect & Multi-Format Export",
+        title: "Study Controls, Topic Buckets & Multi-Format Export",
         detail:
-          "Indian-aware autocorrect without distracting red underlines, 5 introductory chats into local Topic Buckets, CSV/Excel tables, syntax-highlighted code cards, optional flowcharts and Markdown, PDF and Word downloads.",
+          "Includes Stop Generating (button + Esc), Scroll-to-Bottom navigation, clean PDF/Study Print CSS mode, Indian-aware autocorrect, local Topic Buckets, CSV/Excel tables, syntax-highlighted code cards and Markdown, PDF or Word downloads.",
       },
     ],
     materials: [
@@ -561,7 +562,7 @@ export const projects = [
       {
         label: "Open Edge Search Layer",
         detail:
-          "Serverless edge search router querying 12 open public domains and safety-checked URL summaries without paid search subscriptions.",
+          "Serverless edge router using zero-key live public feeds, smart model tiering and a zero-LLM deterministic Markdown fallback.",
       },
       {
         label: "Distraction-Free Web Workspace",
@@ -592,8 +593,8 @@ export const projects = [
       { label: "Retrieval", value: "Inverted-index retrieval plus typo-tolerant fuzzy matching" },
       { label: "Math & symbols", value: "Sandboxed arithmetic, units, equations, derivatives, integrals, limits" },
       { label: "Code & theory", value: "84 guides across 10 languages, 48 explainers and Simple Mode" },
-      { label: "Live public feeds", value: "12-domain open public search router + safety-checked URL reader" },
-      { label: "Workspace & exports", value: "Light/Dark themes, local Topic Buckets, CSV/Excel/MD/PDF/Word" },
+      { label: "Live public feeds", value: "Zero-key public feed routing + safe URL reader + zero-LLM deterministic fallback" },
+      { label: "Workspace & exports", value: "Light/Dark themes, Stop (Esc), Scroll-to-Bottom, Study Print CSS, Topic Buckets, CSV/Excel/MD/PDF/Word" },
       { label: "Server footprint", value: "~352.7 MB steady RAM across /ping, /health, /generate and /stream" },
       { label: "Live deployment", value: "tiny-brain.working-ai.workers.dev" },
     ],
@@ -618,21 +619,21 @@ export const projects = [
       },
       {
         kind: "edge",
-        title: "Open Edge Search",
+        title: "Zero-Key Edge Routing",
         detail:
-          "Edge search layer fetches live news, weather, currency rates, package releases, research papers, stats and checked URLs.",
+          "Queries zero-key news RSS, weather/AQI, currency rates, package releases, research papers, World Bank data and safe URLs—with deterministic Markdown fallback.",
       },
       {
         kind: "ai",
-        title: "Compact Neural Model",
+        title: "Compact Model & Tiering",
         detail:
-          "6,053,760-parameter custom language model (val_loss 1.8195) trained from scratch.",
+          "6,053,760-parameter custom language model (val_loss 1.8195) paired with smart edge tiering for complex reasoning, coding and Mermaid flowcharts.",
       },
       {
         kind: "output",
-        title: "Structured Export",
+        title: "Study Controls & Export",
         detail:
-          "Formatted tables (CSV/Excel), syntax-highlighted code cards, optional flowcharts and Markdown/PDF/Word exports.",
+          "Stop Generating (Esc), Scroll-to-Bottom, Study Print CSS mode, CSV/Excel tables, code cards and Markdown/PDF/Word exports.",
       },
     ],
     security: [

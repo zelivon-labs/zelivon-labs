@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import ScrollManager from "./components/ScrollManager.jsx";
@@ -23,6 +23,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/company" element={<Company />} />
           <Route path="/founder" element={<Founder />} />
+          <Route path="/projects" element={<Navigate to="/#divisions" replace />} />
+          <Route path="/departments" element={<Navigate to="/#divisions" replace />} />
+          <Route path="/research" element={<Navigate to="/projects/tiny-brain" replace />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/journal" element={<Journal />} />
           <Route path="/journal/:slug" element={<JournalPost />} />

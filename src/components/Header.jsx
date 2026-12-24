@@ -83,6 +83,16 @@ export default function Header() {
 
   return (
     <header className="site-header">
+      {open && (
+        <div
+          className="nav-backdrop"
+          aria-hidden="true"
+          onClick={() => {
+            setOpen(false);
+            setProjectsOpen(false);
+          }}
+        />
+      )}
       <div className="container">
         <Brand />
         <nav className={`nav${open ? " open" : ""}`} id="primary-nav" aria-label="Primary">
@@ -140,7 +150,7 @@ export default function Header() {
                                   setOpen(false);
                                 }}
                               >
-                                <ProjectLogo project={p} size={40} className="slider-icon" />
+                                <ProjectLogo project={p} size={40} className="slider-icon" decorative />
                                 <span className="slider-project-copy">
                                   <span className="slider-project-top">
                                     <strong>{p.name}</strong>

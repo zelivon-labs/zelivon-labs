@@ -10,21 +10,33 @@ export const kindColors = {
   output: { color: "#38BDF8", label: "Output" },
 };
 
-const kindOf = (k) => kindColors[k] || { color: "#64748B", label: k || "Stage" };
+const kindOf = (k, labelOverride) => {
+  const base = kindColors[k] || { color: "#64748B", label: k || "Stage" };
+  return labelOverride ? { ...base, label: labelOverride } : base;
+};
 
 export default function ArchitectureFlow({ stages = [], name }) {
   const [active, setActive] = useState(0);
   if (!stages.length) return null;
   const current = stages[Math.min(active, stages.length - 1)];
-  const usedKinds = [...new Set(stages.map((s) => s.kind))];
+  const legendItems = [];
+  const seenLegend = new Set();
+  for (const s of stages) {
+    const meta = kindOf(s.kind, s.kindLabel);
+    const key = `${s.kind}:${meta.label}`;
+    if (!seenLegend.has(key)) {
+      seenLegend.add(key);
+      legendItems.push({ key, ...meta });
+    }
+  }
 
   return (
     <div className="card flow-wrap ticks">
       <div className="flow-legend" aria-hidden="true">
-        {usedKinds.map((k) => (
-          <span key={k} style={{ "--k": kindOf(k).color }}>
+        {legendItems.map((item) => (
+          <span key={item.key} style={{ "--k": item.color }}>
             <i />
-            {kindOf(k).label}
+            {item.label}
           </span>
         ))}
       </div>
@@ -33,7 +45,7 @@ export default function ArchitectureFlow({ stages = [], name }) {
           <FlowItem key={s.title} stage={s} index={i} last={i === stages.length - 1} active={i === active} onSelect={setActive} />
         ))}
       </ol>
-      <div className="flow-detail" style={{ "--k": kindOf(current.kind).color }} aria-live="polite">
+      <div className="flow-detail" style={{ "--k": kindOf(current.kind, current.kindLabel).color }} aria-live="polite">
         <span className="num">{String(active + 1).padStart(2, "0")}</span>
         <div>
           <h4>{current.title}</h4>
@@ -45,7 +57,7 @@ export default function ArchitectureFlow({ stages = [], name }) {
 }
 
 function FlowItem({ stage, index, last, active, onSelect }) {
-  const k = kindOf(stage.kind);
+  const k = kindOf(stage.kind, stage.kindLabel);
   return (
     <>
       <li className="flow-node" style={{ "--k": k.color }}>

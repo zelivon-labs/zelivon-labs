@@ -20,14 +20,14 @@ export function FullLogo({ className }) {
   );
 }
 
-export function ProjectLogo({ project, size = 44, className = "" }) {
+export function ProjectLogo({ project, size = 44, className = "", decorative = false }) {
   const tileClass = `icon-tile project-logo-tile ${className}`.trim();
   if (project?.logo) {
     return (
-      <span className={tileClass} style={{ width: size, height: size }}>
+      <span className={tileClass} style={{ width: size, height: size }} aria-hidden={decorative ? "true" : undefined}>
         <img
           src={project.logo}
-          alt={`${project.name} logo`}
+          alt={decorative ? "" : `${project.name} logo`}
           width={size}
           height={size}
           className="project-logo-img"
@@ -36,7 +36,7 @@ export function ProjectLogo({ project, size = 44, className = "" }) {
     );
   }
   return (
-    <span className={`icon-tile ${className}`.trim()} style={{ width: size, height: size }}>
+    <span className={`icon-tile ${className}`.trim()} style={{ width: size, height: size }} aria-hidden={decorative ? "true" : undefined}>
       <Icon name={project?.icon} size={Math.round(size * 0.48)} strokeWidth={1.75} />
     </span>
   );
