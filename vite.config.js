@@ -96,6 +96,11 @@ function cloudflarePages404() {
           description: "About Asutosh Mishra, CSE (AI & ML) student at NIST Berhampur and founder of Zelivon Labs.",
         },
         {
+          routePath: "/contact",
+          title: "Founder & Contact",
+          description: "Direct email and GitHub organization contact details for Zelivon Labs.",
+        },
+        {
           routePath: "/projects",
           title: "Projects",
           description: "Explore Swasth AI, TeamSpace, and Tiny Brain built by Zelivon Labs.",

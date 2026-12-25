@@ -23,6 +23,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/company" element={<Company />} />
           <Route path="/founder" element={<Founder />} />
+          <Route path="/contact" element={<Navigate to="/founder#contact" replace />} />
           <Route path="/projects" element={<Navigate to="/#divisions" replace />} />
           <Route path="/departments" element={<Navigate to="/#divisions" replace />} />
           <Route path="/research" element={<Navigate to="/projects/tiny-brain" replace />} />

@@ -17,6 +17,7 @@ export default function Founder() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const { contact } = studio;
   const { education, photo } = founder;
+  const mailtoUrl = `mailto:${contact.email}?subject=${encodeURIComponent("Inquiry for Zelivon Labs")}`;
   const contactItems = [
     {
       href: gmailComposeUrl(contact.email, "Inquiry for Zelivon Labs"),
@@ -25,15 +26,15 @@ export default function Founder() {
       icon: <Mail size={17} />,
     },
     {
-      href: githubUrl(contact.githubOrg),
-      label: "GitHub Organization",
-      value: `github.com/${contact.githubOrg}`,
-      icon: <GithubIcon size={17} />,
+      href: mailtoUrl,
+      label: "Default Mail App",
+      value: `Open in device mail app`,
+      icon: <Mail size={17} />,
     },
     {
-      href: githubUrl(contact.githubFounder),
-      label: "Personal GitHub",
-      value: `@${contact.githubFounder}`,
+      href: githubUrl(contact.githubOrg),
+      label: "Company GitHub",
+      value: `github.com/${contact.githubOrg}`,
       icon: <GithubIcon size={17} />,
     },
     {
@@ -141,11 +142,11 @@ export default function Founder() {
                 Get in touch
               </h2>
               <p style={{ color: "var(--muted)", fontSize: 15 }}>
-                Click email below to open Gmail directly in your browser, or copy the support address in one tap.
+                Reach Zelivon Labs directly via Gmail in your browser, your device's default mail app, or copy {contact.email} in one tap.
               </p>
               <ul className="contact-list">
                 {contactItems
-                  .filter((item) => isHttpsUrl(item.href))
+                  .filter((item) => isHttpsUrl(item.href) || (typeof item.href === "string" && item.href.startsWith("mailto:")))
                   .map((item) => (
                     <li key={item.label}>
                       <ExtLink href={item.href}>

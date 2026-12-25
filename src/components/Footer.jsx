@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { Mark } from "./Logo.jsx";
 import ExtLink from "./ExtLink.jsx";
@@ -9,6 +9,17 @@ import { projects } from "../content/projects.js";
 
 export default function Footer() {
   const dialogRef = useRef(null);
+  const [copied, setCopied] = useState(false);
+
+  const onCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(studio.contact.email);
+    } catch {
+      /* ignore clipboard fallback */
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <footer className="site-footer">
@@ -58,6 +69,11 @@ export default function Footer() {
               </li>
               <li>
                 <ExtLink href={gmailComposeUrl(studio.contact.email, "Inquiry for Zelivon Labs")}>{studio.contact.email}</ExtLink>
+              </li>
+              <li>
+                <button type="button" onClick={onCopy}>
+                  {copied ? `Copied ${studio.contact.email}` : "Copy email address"}
+                </button>
               </li>
             </ul>
           </div>

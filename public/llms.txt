@@ -4,7 +4,7 @@
 
 - Official Website: https://zelivon-labs.pages.dev/
 - GitHub Organization: https://github.com/zelivon-labs
-- Founder: Asutosh Mishra (https://github.com/AsutoshMishra-Engineer)
+- Founder: Asutosh Mishra (https://zelivon-labs.pages.dev/founder)
 - Contact Email: zelivonlabs@gmail.com
 
 ## Company & Founder Pages

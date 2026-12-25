@@ -43,7 +43,8 @@ const SecurityDialog = forwardRef(function SecurityDialog(_props, ref) {
           <p style={{ marginTop: 8 }}>{security.reporting}</p>
           <p style={{ marginTop: 8 }}>
             Security contact:{" "}
-            <ExtLink href={gmailComposeUrl(contact.email, "[SECURITY] Zelivon Labs Report")}>{contact.email}</ExtLink>.{" "}
+            <ExtLink href={gmailComposeUrl(contact.email, "[SECURITY] Zelivon Labs Report")}>{contact.email}</ExtLink>{" "}
+            (<a href={`mailto:${contact.email}?subject=${encodeURIComponent("[SECURITY] Zelivon Labs Report")}`}>mail app</a>).{" "}
             {security.responseTarget}
           </p>
         </div>

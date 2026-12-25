@@ -25,7 +25,6 @@ export const studio = {
   contact: {
     email: "zelivonlabs@gmail.com",
     githubOrg: "zelivon-labs",
-    githubFounder: "AsutoshMishra-Engineer",
     linkedinUrl: "", // Optional. Paste a full https://www.linkedin.com/... URL to show it; empty hides it.
   },
 
