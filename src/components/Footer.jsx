@@ -26,7 +26,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4>Divisions</h4>
+            <h4>Projects</h4>
             <ul>
               {projects.map((p) => (
                 <li key={p.id}>

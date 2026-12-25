@@ -447,9 +447,9 @@ export const projects = [
     statusNote:
       "Active project developed by Zelivon Labs, live at tiny-brain.working-ai.workers.dev with open source on GitHub.",
     tagline:
-      "Compact, free AI assistant combining a 6.05M-parameter neural model, 21,429 verified Q&As, exact math and live public search.",
+      "Fast, free AI workspace powered by a 6M+ parameter custom model, curated multi-domain knowledge, exact math solvers, real-time streaming, zero-key live search, file analysis, interactive quizzes, and sandboxed browser code runners.",
     summary:
-      "A compact, fast and completely free assistant built at Zelivon Labs for India and global learners: clear educational explanations, exact mathematics, 10-language coding help, civic guidance and live public updates at zero cost.",
+      "A compact, real-time, and completely free AI learning workspace built at Zelivon Labs for India and global learners: 6M+ parameter custom neural foundation, curated multi-domain study knowledge, exact math and STEM solvers, zero-key live search, file inspection, interactive quizzes, and isolated browser code sandboxes at zero cost.",
     problem:
       "Students, engineers and everyday citizens need accurate study, coding, math and Indian civic answers without monthly paywalls, arithmetic guessing, outdated facts or messy walls of text.",
     links: {
@@ -459,14 +459,14 @@ export const projects = [
     },
     repo: "zelivon-labs/Tiny-Brain",
     metrics: [
-      { value: "6.05M", label: "Custom neural parameters trained from scratch" },
-      { value: "21,429", label: "Verified Q&A entries across 121 collections" },
-      { value: "84 / 10", label: "Coding guides across 10 languages" },
-      { value: "~352.7 MB", label: "Steady backend RAM footprint" },
+      { value: "6M+", label: "Custom in-house parameters" },
+      { value: "Free & Real-Time", label: "Zero-cost public access, SSE streaming & live search" },
+      { value: "10+ Languages", label: "Structured coding guides & interactive JS/Python/HTML sandboxes" },
+      { value: "118 Elements + STEM", label: "Zero-LLM periodic table, math, units & Indian civic engine" },
     ],
     whyItMatters: [
       "Modern artificial intelligence assistants have changed how people learn, write code and search for answers. Yet for millions of students, engineers and everyday citizens, especially across India, mainstream tools still bring real barriers: monthly subscriptions, foreign defaults, outdated facts and long walls of text.",
-      "Tiny Brain was created at Zelivon Labs with a practical, honest goal: build a compact, fast and free assistant focused on real usefulness—clear educational explanations, exact mathematical calculation, everyday coding help, structured civic information and current global and Indian updates at zero cost to the user.",
+      "Tiny Brain was created at Zelivon Labs with a practical goal: deliver a fast, real-time, and free study and development workspace combining deterministic exactness, multi-domain curated knowledge, live public updates, interactive learning tools, and sandboxed code execution at zero cost to the user.",
     ],
     beforeProblems: [
       {
@@ -482,165 +482,166 @@ export const projects = [
       {
         title: "Guessed Numbers & Outdated Facts",
         detail:
-          "Pure language models often guess arithmetic steps and struggle when real-world facts change after training, producing outdated officeholders, broken links or confident calculation errors.",
+          "Pure language models often guess arithmetic steps and struggle when real-world facts change after training, producing outdated facts, broken links or confident calculation errors.",
       },
       {
         title: "Messy Outputs & Hard-to-Scan Screens",
         detail:
-          "Long unformatted paragraphs make studying tiring. Learners needed clean headings, exportable tables, respect for local spelling and neat chat organization by topic.",
+          "Long unformatted paragraphs make studying tiring. Learners needed clean headings, rendered math, practice quizzes, code previews and neat chat organization by topic.",
       },
     ],
     approach: {
       intro:
-        "Instead of relying on one oversized system for everything, Tiny Brain routes every question to the right specialized layer so answers stay accurate, quick and readable.",
+        "Instead of relying on one oversized system for everything, Tiny Brain routes every question to the right deterministic, live, or neural layer so answers stay accurate, fast, and interactive.",
       points: [
         {
-          title: "Exact Computation & Verified Knowledge First",
+          title: "Exact Computation & Curated Knowledge First",
           detail:
-            "Arithmetic, equations, calculus and unit conversions run through a dedicated symbolic and expression solver, while core concepts retrieve directly from 21,429 verified Q&A entries before any generative fallback.",
+            "Arithmetic, percentages, equations, calculus, unit conversions, the 118 IUPAC Periodic Table elements, STEM formulas, Indian Constitutional Articles and official Government of India helplines run deterministically before any generative step, alongside our Curated Multi-Domain Knowledge Base.",
         },
         {
-          title: "Zero-Key Public Updates & Deterministic Fallback",
+          title: "Zero-Key Live Public Updates & Smart Tiering",
           detail:
-            "Time-sensitive queries route directly to zero-key public feeds (news RSS, weather/AQI, live currency rates, package releases, scientific papers, World Bank indicators and safe public webpage reading), backed by a zero-LLM deterministic Markdown fallback if upstream models fail.",
+            "Time-sensitive queries route directly to zero-key public feeds (news RSS across categories, weather and AQI, live ECB currency exchange rates, PyPI/npm/GitHub releases, arXiv and PubMed research papers, World Bank statistics and SSRF-safe public webpage reading), paired with smart edge tiering and a zero-LLM deterministic live fallback.",
         },
         {
-          title: "Calm Workspace Built for Study & Print",
+          title: "Interactive Study Workspace & Isolated Sandboxes",
           detail:
-            "Includes Light and Dark reading modes, Indian-aware spelling protection, Stop Generating (button + Esc), Scroll-to-Bottom controls, clean PDF/Study Print CSS, local Topic Buckets and CSV/Excel/Markdown/Word exports.",
+            "Features real-time SSE token streaming with instant Stop (Esc), Scroll-to-Bottom, Study Print CSS, KaTeX math rendering, clickable MCQ Practice Quiz cards, Mermaid flowcharts, client-side + Attach file analysis up to 100 KB, isolated JS/HTML/WebAssembly Python code runners, up to 8 local Topic Buckets (plus 5-chat guest mode), Ctrl+K search and 1-click JSON Backup & Restore.",
         },
       ],
     },
     capabilities: [
       {
-        title: "Compact Custom Neural Foundation",
+        title: "6M+ Parameter Custom Neural Foundation",
         detail:
-          "A lightweight language model trained from scratch inside Zelivon Labs with 6.05 million parameters on curated printable English text, fitting comfortably inside ~352.7 MB steady server RAM.",
+          "A lightweight custom language model trained in-house inside Zelivon Labs paired with fast real-time SSE token streaming, instant Stop Generating (Esc), Scroll-to-Bottom controls and dedicated Study Print / PDF CSS mode.",
       },
       {
-        title: "Curated Multi-Domain Knowledge Base (21,429 Entries)",
+        title: "Curated Multi-Domain Knowledge Base",
         detail:
-          "121 topic collections covering Classes 10 to 12, engineering and computer science, medical and life sciences, commerce, economics and Indian governance and law, matched with typo-tolerant local retrieval in milliseconds.",
+          "Spans Class 10 to 12 boards, B.Tech engineering and computer science, MBBS and life sciences, commerce, arts, structured coding across 10+ languages and Indian civics, matched locally with typo-tolerant retrieval.",
       },
       {
-        title: "Exact Mathematics & Symbolic Solver",
+        title: "Zero-LLM Instant Student & Utility Engine",
         detail:
-          "Evaluates arithmetic, percentages, unit conversions, algebraic equations, derivatives, integrals and limits inside a sandboxed symbolic solver with strict safety bounds—never guessing numbers.",
+          "Evaluates arithmetic, percentages, algebraic equations, calculus and unit conversions inside a sandboxed math solver, plus live IST clock, all 118 IUPAC Periodic Table elements, core STEM formulas and Indian Constitutional Articles & GoI helplines without calling a model.",
       },
       {
-        title: "84 Coding Guides, 48 Explainers & Simple Mode",
+        title: "Client-Side File & Code Attachment Analyzer",
         detail:
-          "Structured programming guides across 10 languages (Python, JavaScript, TypeScript, Java, C++, C, Go, Rust, SQL and Bash), 48 theory explainers, causal 'why' walkthroughs and a one-tap Simple Mode for everyday analogies.",
+          "Use + Attach or drag-and-drop to inspect Python, JavaScript, HTML, CSS, CSV, JSON, Markdown and log files up to 100 KB directly in the session without storing uploaded files on any server.",
       },
       {
-        title: "Zero-Key Live Routing & Smart Edge Tiering",
+        title: "Interactive Learning Tools & Browser Code Sandboxes",
         detail:
-          "Queries news RSS, weather and air quality, live currency exchange rates, package releases, scientific papers, World Bank indicators and safe public webpage summaries—routing lightweight lookups to fast tiering while reserving larger reasoning for complex code and requested Mermaid flowcharts, with a zero-LLM deterministic live fallback.",
+          "Renders KaTeX LaTeX math, clickable MCQ Practice Quiz cards with instant scoring and user-requested Mermaid flowcharts, plus isolated sandbox=\"allow-scripts\" previews for HTML/SVG and Run JS alongside lazy browser WebAssembly Run Python with zero backend load.",
       },
       {
-        title: "Study Controls, Topic Buckets & Multi-Format Export",
+        title: "Zero-Key Live Routing & Privacy-First Topic Buckets",
         detail:
-          "Includes Stop Generating (button + Esc), Scroll-to-Bottom navigation, clean PDF/Study Print CSS mode, Indian-aware autocorrect, local Topic Buckets, CSV/Excel tables, syntax-highlighted code cards and Markdown, PDF or Word downloads.",
+          "Fetches live news RSS, weather/AQI, ECB currency exchange rates, package releases, arXiv/PubMed papers, World Bank stats and SSRF-safe webpage summaries with smart edge tiering and deterministic live fallback, organized across up to 8 local Topic Buckets (plus 5-chat guest mode), Ctrl+K search and 1-click JSON Backup & Restore.",
       },
     ],
     materials: [
       {
         label: "Neural & Knowledge Engine",
         detail:
-          "Custom 6.05M-parameter language model trained from scratch paired with inverted-index and fuzzy matching over 21,429 verified Q&A entries.",
+          "6M+ custom in-house neural parameters paired with typo-tolerant retrieval over our Curated Multi-Domain Knowledge Base spanning Class 10–12, B.Tech, MBBS/Life Sciences, Commerce, Arts, Coding and Indian Civics.",
       },
       {
-        label: "Symbolic Math & Synthesizers",
+        label: "Zero-LLM Math & Study Engine",
         detail:
-          "Sandboxed math and symbolic equation solver, 84 multi-language coding templates and 48 conceptual explainers.",
+          "Sandboxed symbolic math and percentage evaluator, unit converter, live IST clock, 118 IUPAC Periodic Table elements, core STEM formulas and Indian Constitution & GoI helpline reference engine.",
       },
       {
-        label: "Backend Inference Service",
+        label: "Interactive Learning & Sandboxes",
         detail:
-          "Lightweight ASGI backend exposing /ping, /health, /generate and /stream endpoints in ~352.7 MB steady memory.",
+          "KaTeX LaTeX renderer, clickable MCQ Practice Quiz engine, Mermaid flowchart support, isolated sandbox=\"allow-scripts\" HTML/SVG and JavaScript runners, plus lazy browser WebAssembly Python execution.",
       },
       {
-        label: "Open Edge Search Layer",
+        label: "Open Edge Search & Streaming Layer",
         detail:
-          "Serverless edge router using zero-key live public feeds, smart model tiering and a zero-LLM deterministic Markdown fallback.",
+          "Real-time SSE token streaming, zero-key multi-domain public feed router, smart edge model tiering and zero-LLM deterministic live Markdown fallback with strict edge payload and rate guards.",
       },
       {
-        label: "Distraction-Free Web Workspace",
+        label: "Local Workspace & Client Analyzer",
         detail:
-          "Light and Dark themes, local Topic Buckets, Indian-context autocorrect and built-in CSV, Excel, Markdown, PDF, Word and SVG exports.",
+          "Light and Dark modes, Study Print CSS, Stop (Esc), Scroll-to-Bottom, client-side + Attach file analyzer up to 100 KB, up to 8 local Topic Buckets, Ctrl+K chat search and 1-click JSON Backup & Restore.",
       },
     ],
     impact: {
       paragraphs: [
-        "Tiny Brain demonstrates that a small independent team at Zelivon Labs can deliver a thoughtful, trustworthy everyday tool without charging fees or hiding behind paywalls.",
-        "Students get instant explanations from school science through university engineering and medicine with downloadable notes; developers get 10-language reference code and live release tracking; citizens get reliable Indian civic guidance, weather, currency tables and live news links.",
+        "Tiny Brain demonstrates that Zelivon Labs can deliver a fast, real-time, and trustworthy everyday learning platform without charging fees or exposing users to bloated paywalls.",
+        "Students get instant zero-LLM STEM utilities, 118 Periodic Table elements, KaTeX math, MCQ quizzes and downloadable study notes; developers get 10+ language guides, 100 KB local file analysis and sandboxed browser JS/Python runners; everyday users get Indian civic references, weather, currency rates and live news updates.",
       ],
       statusSummary:
         "Active project developed by Zelivon Labs, live at tiny-brain.working-ai.workers.dev with open source on GitHub.",
     },
     stack: [
-      "Custom 6.05M Neural Model",
-      "21,429-Entry Knowledge Base",
+      "6M+ Custom In-House Model",
+      "Curated Multi-Domain Knowledge Base",
       "Sandboxed Symbolic Math",
-      "10-Language Code Engine",
-      "Open Edge Search Router",
+      "10+ Language Coding Guides",
+      "Browser Code Sandboxes",
+      "Real-Time SSE & Zero-Key Search",
     ],
     specs: [
-      { label: "Model", value: "Custom neural model trained from scratch inside Zelivon Labs" },
-      { label: "Parameters", value: "6,053,760 (~6.05M)" },
-      { label: "Validation loss", value: "1.8195 (128-char context, 100-token ASCII vocab)" },
-      { label: "Knowledge base", value: "21,429 verified Q&A pairs across 121 topic collections" },
-      { label: "Retrieval", value: "Inverted-index retrieval plus typo-tolerant fuzzy matching" },
-      { label: "Math & symbols", value: "Sandboxed arithmetic, units, equations, derivatives, integrals, limits" },
-      { label: "Code & theory", value: "84 guides across 10 languages, 48 explainers and Simple Mode" },
-      { label: "Live public feeds", value: "Zero-key public feed routing + safe URL reader + zero-LLM deterministic fallback" },
-      { label: "Workspace & exports", value: "Light/Dark themes, Stop (Esc), Scroll-to-Bottom, Study Print CSS, Topic Buckets, CSV/Excel/MD/PDF/Word" },
-      { label: "Server footprint", value: "~352.7 MB steady RAM across /ping, /health, /generate and /stream" },
+      { label: "Model", value: "6M+ parameter custom neural foundation trained in-house at Zelivon Labs" },
+      { label: "Streaming & controls", value: "Real-time SSE token streaming, Stop Generating (Esc), Scroll-to-Bottom & Study Print CSS" },
+      { label: "Knowledge base", value: "Curated Multi-Domain Knowledge Base (Class 10–12, B.Tech, MBBS/Life Sciences, Commerce, Arts, Coding, Indian Civics)" },
+      { label: "Zero-LLM utility engine", value: "Safe math & percentages, units, IST clock, 118 IUPAC Periodic Table elements, STEM formulas & Indian Constitution/helplines" },
+      { label: "Code & sandboxes", value: "10+ language guides, isolated HTML/SVG & JS sandbox frames + lazy WebAssembly Run Python (0 backend load)" },
+      { label: "Interactive study tools", value: "KaTeX LaTeX math, clickable MCQ Practice Quiz cards with scoring & user-requested Mermaid flowcharts" },
+      { label: "File analyzer", value: "+ Attach / drag-and-drop (Python, JS, HTML, CSS, CSV, JSON, MD, logs up to 100 KB, zero server file storage)" },
+      { label: "Live public routing", value: "Zero-key feeds (news RSS, weather/AQI, ECB currency, PyPI/npm/GitHub, arXiv/PubMed, World Bank, safe URLs) + smart tiering & deterministic fallback" },
+      { label: "Workspace & portability", value: "Up to 8 local Topic Buckets (5-chat guest mode), Ctrl+K cross-bucket search & 1-click JSON Backup/Restore" },
+      { label: "Edge protection", value: "Origin & rate limits, 64 KB edge payload caps (413), 405 method guards, CSP & HSTS headers" },
       { label: "Live deployment", value: "tiny-brain.working-ai.workers.dev" },
     ],
     pipeline: [
       {
         kind: "client",
-        title: "Workspace & Topic Buckets",
+        title: "Streaming Workspace & Attach",
         detail:
-          "Light/Dark reader with Indian-aware autocorrect, 5 introductory chats and local Topic Buckets.",
+          "Real-time SSE client with Stop (Esc), Scroll-to-Bottom, Study Print CSS, client-side + Attach file analysis (up to 100 KB), 8 local Topic Buckets, Ctrl+K search and JSON Backup/Restore.",
       },
       {
         kind: "safety",
-        title: "Exact Math & Tools",
+        title: "Zero-LLM Utility & Math Engine",
         detail:
-          "Sandboxed symbolic math solver, 84 coding templates across 10 languages and 48 explainers run before generation.",
+          "Deterministic math & percentage evaluator, unit converter, IST clock, 118 IUPAC Periodic Table elements, STEM formulas and Indian Constitutional Articles & GoI helplines run first.",
       },
       {
         kind: "data",
-        title: "Verified Retrieval",
+        title: "Curated Multi-Domain Retrieval",
         detail:
-          "Inverted-index and fuzzy matching across 21,429 verified Q&A entries in 121 modular collections.",
+          "Typo-tolerant retrieval across our Curated Multi-Domain Knowledge Base covering Class 10–12, B.Tech, MBBS/Life Sciences, Commerce, Arts, Coding across 10+ languages and Indian Civics.",
       },
       {
         kind: "edge",
-        title: "Zero-Key Edge Routing",
+        title: "Zero-Key Live Edge Router",
         detail:
-          "Queries zero-key news RSS, weather/AQI, currency rates, package releases, research papers, World Bank data and safe URLs—with deterministic Markdown fallback.",
+          "Fetches news RSS, weather/AQI, ECB currency rates, PyPI/npm/GitHub releases, arXiv/PubMed papers, World Bank stats and SSRF-safe webpage summaries—enforcing 64 KB payload caps (413), 405 method guards and zero-LLM fallback.",
       },
       {
         kind: "ai",
-        title: "Compact Model & Tiering",
+        title: "6M+ Model & Smart Tiering",
         detail:
-          "6,053,760-parameter custom language model (val_loss 1.8195) paired with smart edge tiering for complex reasoning, coding and Mermaid flowcharts.",
+          "6M+ custom in-house neural foundation paired with smart edge tiering across lightweight live formatting and deeper reasoning.",
       },
       {
         kind: "output",
-        title: "Study Controls & Export",
+        title: "Interactive Study & Sandboxes",
         detail:
-          "Stop Generating (Esc), Scroll-to-Bottom, Study Print CSS mode, CSV/Excel tables, code cards and Markdown/PDF/Word exports.",
+          "Renders KaTeX math, clickable MCQ quizzes, Mermaid flowcharts and isolated sandbox=\"allow-scripts\" HTML/SVG, JS and WebAssembly Python runners plus CSV/Excel/Markdown/PDF/Word exports.",
       },
     ],
     security: [
-      "Math and symbolic expressions execute strictly in a sandboxed evaluator.",
-      "Core operation runs cleanly without external paid search subscriptions.",
-      "Shared user URLs pass strict address validation before being summarized.",
-      "Topic Buckets remain stored locally on the user's own device.",
+      "HTML/SVG and JS previews run inside isolated sandbox=\"allow-scripts\" frames without allow-same-origin; Python runs client-side in WebAssembly with zero server load.",
+      "Uploaded + Attach files (up to 100 KB) stay purely client-side and are never stored on any server.",
+      "Edge gateway enforces strict origin/rate limits, 64 KB payload caps (HTTP 413), HTTP 405 method guards, CSP and HSTS headers.",
+      "Shared URLs pass strict SSRF address validation, and Topic Buckets stay locally on the user's device with JSON Backup & Restore.",
     ],
     disclaimer: null,
   },

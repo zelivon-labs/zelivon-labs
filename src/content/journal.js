@@ -109,44 +109,39 @@ Source: [github.com/zelivon-labs/Team-Space](https://github.com/zelivon-labs/Tea
     category: "Research",
     project: "tiny-brain",
     summary:
-      "A compact language model should not be forced to guess arithmetic or memorize thousands of unstable facts. Here is how Tiny Brain routes exact queries through verified retrieval and a sandboxed math solver first, keeping its custom 6.05M-parameter engine lean within ~352.7 MB of RAM.",
+      "A compact language model should not be forced to guess arithmetic or memorize unstable facts. Here is how Tiny Brain pairs a 6M+ parameter in-house engine with deterministic STEM utilities, curated multi-domain retrieval, real-time SSE streaming, local file inspection, interactive quizzes, and isolated browser code sandboxes.",
     body: `
-Tiny Brain is a lightweight, zero-cost AI assistant engineered by Zelivon Labs for students, developers, and everyday users who need fast answers on ordinary devices without paid subscriptions.
+Tiny Brain is a lightweight, zero-cost AI learning workspace engineered by Zelivon Labs for students, developers, and everyday users who need fast, structured answers on ordinary devices without paid subscriptions.
 
-Most assistants route every request through massive cloud models, whether the user asks for ` + "`245 * 18`" + ` or a conceptual explanation. Tiny Brain is designed around a cleaner principle: **let exact deterministic tools handle factual and mathematical work first, and keep the neural model compact.**
+Most assistants route every request through massive cloud models, whether the user asks for ` + "`245 * 18`" + ` or a complex explanation. Tiny Brain follows a cleaner rule: **let exact deterministic solvers, zero-LLM student utilities, and curated retrieval handle factual and technical work first, supported by a compact 6M+ parameter in-house foundation.**
 
-## Why a compact neural model needs deterministic tools
+## Why a compact model works best alongside deterministic tools
 
-A lightweight neural model trained from scratch does not have enough capacity to memorize huge encyclopedias or perform multi-step calculus accurately on its own. Forcing a small model to guess facts or numbers leads to confident mistakes.
+Even a carefully built 6M+ parameter neural model trained in-house should not be asked to guess exact arithmetic, memorize ever-changing public numbers, or improvise safety-critical civic links. When an oversized or tiny model guesses facts, users get confident mistakes.
 
-By resolving exact queries through verified datasets and deterministic solvers before falling back to neural generation, Tiny Brain delivers trustworthy answers while staying small enough to run comfortably on modest infrastructure.
-
-## Inside the custom 6.05M-parameter model
-
-Tiny Brain includes an offline neural language model built and trained from scratch with strict resource targets:
-
-- **6,053,760 parameters (~6.05M):** Parameters are the learned numerical weights inside a neural network—orders of magnitude smaller than multi-billion-parameter cloud models.
-- **128-character context window:** Tuned for short, focused text inputs using a printable ASCII character vocabulary.
-- **Validation loss of 1.8195:** Validation loss measures how accurately the model predicts unseen text during evaluation checks, reported directly as an honest technical benchmark.
-
-Keeping the architecture lean allows the backend engine, model weights, and curated knowledge library to operate within approximately **352.7 MB** of steady RAM.
+By checking deterministic evaluators and verified knowledge layers before calling generation, Tiny Brain keeps numbers, formulas, and public updates dependable while avoiding unnecessary cloud calls for routine lookups.
 
 ## Specialized layers checked before generation
 
-Before the neural model generates text, Tiny Brain routes each prompt through four structured layers:
+Before the generative layer runs, Tiny Brain routes requests through structured deterministic and edge systems:
 
-1. **Verified Q&A retrieval:** Searches **21,429 verified Q&A entries** across **121 topic collections** using a local **inverted index** (similar to the index at the back of a textbook, mapping words directly to matching entries) paired with typo repair.
-2. **Sandboxed math solver:** Computes arithmetic, algebraic equations, unit conversions, derivatives, integrals, and limits deterministically without guessing digits.
-3. **Coding and study library:** Delivers **84 structured coding guides across 10 languages**, **48 conceptual explainers**, and a **Simple Mode** option that explains ideas using clear, everyday examples.
-4. **Zero-key live updates and deterministic fallback:** Routes time-sensitive requests across zero-key public feeds—news RSS, weather and air quality, live currency exchange rates, package releases, scientific papers, World Bank indicators, and safe public webpage reading. Smart edge tiering assigns fast live formatting and short lookups to lightweight inference while keeping complex reasoning, code generation, and requested Mermaid flowcharts on larger reasoning—backed by a **zero-LLM deterministic Markdown fallback** so structured live queries still return clean answers even if upstream models fail.
+1. **Zero-LLM Instant Student & Utility Engine:** Evaluates arithmetic, percentages, algebraic equations, calculus, and unit conversions safely without calling a language model, and serves an instant IST clock, all **118 IUPAC Periodic Table elements**, core STEM formulas, Indian Constitutional Articles, and official Government of India helplines.
+2. **Curated Multi-Domain Knowledge Base:** Retrieves answers locally across Class 10 to 12 subjects, B.Tech engineering and computer science, MBBS and life sciences, commerce, arts, structured coding guides across **10+ languages**, and Indian civics using typo-tolerant matching.
+3. **Zero-key live updates and deterministic fallback:** Routes time-sensitive requests across zero-key public feeds—news RSS across categories, weather and air quality, live ECB currency exchange rates, PyPI, npm, and GitHub releases, arXiv and PubMed scientific papers, World Bank indicators, and SSRF-safe webpage summaries. Smart edge tiering pairs lightweight live formatting with deeper reasoning where needed, backed by a **zero-LLM deterministic Markdown fallback** so structured live queries still return clean tables even if upstream models fail.
 
-## Built for focused study and exports
+## Streaming study tools, file inspection, and browser sandboxes
 
-The web interface pairs Topic Buckets with practical reading controls: **Stop Generating** (button or Esc), a **Scroll-to-Bottom** control for long answers, and dedicated **PDF / Study Print CSS** formatting alongside CSV, Excel, Markdown, and Word downloads.
+Tiny Brain turns answers into an interactive learning workspace directly inside the browser:
 
-## Clear capabilities and honest boundaries
+- **Real-time SSE token streaming:** Streams responses progressively with an instant **Stop Generating** button (or Esc), a **Scroll-to-Bottom** control, and **Study Print / PDF CSS** formatting alongside CSV, Excel, Markdown, and Word downloads.
+- **Interactive learning aids:** Renders **KaTeX LaTeX** mathematical formulas cleanly, creates clickable **MCQ Practice Quiz** cards with instant scoring, and draws user-requested Mermaid flowcharts.
+- **Client-side file analyzer (+ Attach):** Accepts drag-and-drop Python, JavaScript, HTML, CSS, CSV, JSON, Markdown, and log files up to **100 KB** right in the browser without storing uploaded files on any server.
+- **Isolated browser code sandboxes:** Lets learners preview HTML/SVG and run JavaScript inside strict ` + "`sandbox=\"allow-scripts\"`" + ` frames (with ` + "`allow-same-origin`" + ` disabled), and run Python lazily via client-side WebAssembly with zero backend load.
+- **Privacy-first local storage & edge guards:** Organizes up to **8 local Topic Buckets** (plus a 5-chat guest mode) with ` + "`Ctrl+K`" + ` search and 1-click JSON Backup & Restore on the user's device, protected at the edge by origin/rate limits, 64 KB payload caps (HTTP 413), HTTP 405 method guards, and strict CSP/HSTS headers.
 
-Because its neural foundation uses ~6.05M parameters and a 128-character window, Tiny Brain is intentionally not built for long creative writing or open-ended multi-document drafting. Its strength lies in fast, reliable, zero-cost assistance for math, verified facts, study concepts, and everyday coding.
+## Honest scope by design
+
+With its 6M+ parameter in-house core backed by smart edge tiering and deterministic tools, Tiny Brain is engineered specifically for reliable math, verified study topics, STEM formulas, live public updates, interactive quizzes, and safe code experimentation at zero cost.
 
 Live web app: [tiny-brain.working-ai.workers.dev](https://tiny-brain.working-ai.workers.dev)
 

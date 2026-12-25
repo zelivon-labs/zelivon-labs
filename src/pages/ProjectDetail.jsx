@@ -46,7 +46,7 @@ export default function ProjectDetail() {
           <div className="page-top">
             <Link to="/#divisions" className="crumb">
               <ArrowLeft size={15} aria-hidden="true" />
-              All divisions
+              All projects
             </Link>
           </div>
 
@@ -306,16 +306,16 @@ export default function ProjectDetail() {
         )}
 
         {projects.length > 1 && (
-          <nav className="pager project-pager" aria-label="Other divisions" style={{ paddingBottom: 96 }}>
+          <nav className="pager project-pager" aria-label="Other projects" style={{ paddingBottom: 96 }}>
             <Link to={`/projects/${prev.id}`} className="card">
               <span className="eyebrow">
-                <ArrowLeft size={12} style={{ display: "inline", verticalAlign: "-1px" }} aria-hidden="true" /> Previous division
+                <ArrowLeft size={12} style={{ display: "inline", verticalAlign: "-1px" }} aria-hidden="true" /> Previous project
               </span>
               <strong>{prev.name}</strong>
             </Link>
             <Link to={`/projects/${next.id}`} className="card next">
               <span className="eyebrow">
-                Next division <ArrowRight size={12} style={{ display: "inline", verticalAlign: "-1px" }} aria-hidden="true" />
+                Next project <ArrowRight size={12} style={{ display: "inline", verticalAlign: "-1px" }} aria-hidden="true" />
               </span>
               <strong>{next.name}</strong>
             </Link>
