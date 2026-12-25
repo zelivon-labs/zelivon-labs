@@ -14,7 +14,32 @@ export default function Header() {
   const closeTimer = useRef(null);
   const openedByHover = useRef(false);
   const dropdownRef = useRef(null);
+  const progressRef = useRef(null);
   const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    let raf = 0;
+    const updateProgress = () => {
+      raf = 0;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updateProgress);
+    };
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     setOpen(false);
@@ -204,6 +229,7 @@ export default function Header() {
           </button>
         </div>
       </div>
+      <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
     </header>
   );
 }

@@ -3,14 +3,17 @@ import { ArrowRight, Layers } from "lucide-react";
 import { ProjectLogo } from "../components/Logo.jsx";
 import { Icon } from "../lib/icons.jsx";
 import { usePageMeta } from "../lib/usePageMeta.js";
+import { useReveal } from "../lib/useReveal.js";
 import { studio } from "../content/studio.js";
 import { projects } from "../content/projects.js";
 
 export default function Company() {
   usePageMeta("Company & Focus", {
-  description:
-    "How Zelivon Labs builds, organizes, and operates independent AI software divisions.",
-});
+    description:
+      "How Zelivon Labs builds, organizes, and operates independent AI software divisions.",
+  });
+  const [projectsRef, projectsVisible] = useReveal();
+  const [pillarsRef, pillarsVisible] = useReveal();
 
   return (
     <div>
@@ -47,9 +50,9 @@ export default function Company() {
               Each product is developed as a separate project under Zelivon Labs, with its own purpose, codebase, and live deployment.
             </p>
           </div>
-          <div className="explore-grid">
-            {projects.map((p) => (
-              <Link key={p.id} to={`/projects/${p.id}`} className="card explore-card">
+          <div ref={projectsRef} className={`explore-grid reveal-group${projectsVisible ? " is-visible" : ""}`}>
+            {projects.map((p, i) => (
+              <Link key={p.id} to={`/projects/${p.id}`} className="card explore-card reveal-item" style={{ "--stagger": i }}>
                 <div className="explore-top">
                   <ProjectLogo project={p} size={46} decorative />
                   <span className="eyebrow">{p.division}</span>
@@ -73,9 +76,9 @@ export default function Company() {
             <h2 id="standard-title">Three habits behind every release.</h2>
             <p className="lead">{studio.thesis}</p>
           </div>
-          <div className="pillars">
+          <div ref={pillarsRef} className={`pillars reveal-group${pillarsVisible ? " is-visible" : ""}`}>
             {studio.pillars.map((pillar, i) => (
-              <article className="card pillar" key={pillar.title}>
+              <article className="card pillar reveal-item" key={pillar.title} style={{ "--stagger": i }}>
                 <div className="pillar-head">
                   <span className="pillar-icon">
                     <Icon name={pillar.icon} size={20} strokeWidth={1.75} />
